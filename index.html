@@ -292,11 +292,7 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 <div class="big-box a-rotate">
 <div class="inner">
 <div class="event-title">Akad Nikah</div>
-<div class="event-date"><b>SABTU, 20 JUNI 2027 • 09.00 - 11.00 WIB</b><p>HOTEL MULIA, JAKARTA</p></div>
-<div style="display:flex;gap:10px;margin:16px 6px;align-items:stretch">
-<div style="background:#fff;border:1px solid #C9A86A;border-radius:14px;padding:10px;width:110px;flex-shrink:0"><img style="width:100%" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Hotel+Mulia+Jakarta"><p style="font-size:10px;margin-top:6px;color:#000">SCAN FOR LOCATION</p></div>
-<div style="flex:1;background:#C9A86A;border-radius:16px;padding:12px;color:#000"><small style="font-size:11px;letter-spacing:1px">COUNTDOWN TO OUR BIG DAY</small><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px"><div style="background:#fff;border-radius:10px;padding:8px 0"><b id="d2" style="font-size:22px;display:block">00</b><span style="font-size:10px">DAYS</span></div><div style="background:#fff;border-radius:10px;padding:8px 0"><b id="h2" style="font-size:22px;display:block">00</b><span style="font-size:10px">H</span></div><div style="background:#fff;border-radius:10px;padding:8px 0"><b id="m2" style="font-size:22px;display:block">00</b><span style="font-size:10px">M</span></div><div style="background:#fff;border-radius:10px;padding:8px 0"><b id="s2" style="font-size:22px;display:block">00</b><span style="font-size:10px">S</span></div></div></div>
-</div>
+<div class="event-date"><b>SABTU, 20 JUNI 2027 • 09.00 - 11.00 WIB</b><p>HOTEL MULIA, JAKARTA</p><a class="btn" href="https://maps.google.com/?q=Hotel+Mulia+Jakarta" target="_blank">📍 Buka Maps</a></div>
 <div class="divider">✦ SAVE THE DATE ✦</div>
 <div id="resepsi" class="a-blur">
 <div class="event-title">Resepsi</div>
@@ -388,7 +384,7 @@ function kirimRSVP(){let n=document.getElementById('nama').value.trim()||'Tamu';
 function addWish(n,t,label,cls){let list=document.getElementById('wishList');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>'+n+'</b>'+(label?'<span class="badge '+cls+'">'+label+'</span>':'')+'<small> • Baru aja</small><p>'+t.replace(/</g,'&lt;')+'</p>';list.prepend(d);let c=document.getElementById('wishCount');c.innerText=parseInt(c.innerText)+1}
 const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toNameCover').innerText=n;document.getElementById('nama').value=n}
 const t=new Date('2027-06-20T09:00:00+07:00').getTime();
-function tick(){let d=t-Date.now();if(d<0)d=0;let dd=String(Math.floor(d/86400000)).padStart(2,'0'),hh=String(Math.floor(d%86400000/3600000)).padStart(2,'0'),mm=String(Math.floor(d%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(d%60000/1000)).padStart(2,'0');document.getElementById('d').innerText=dd;document.getElementById('h').innerText=hh;document.getElementById('m').innerText=mm;document.getElementById('s').innerText=ss;if(document.getElementById('d2')){document.getElementById('d2').innerText=dd;document.getElementById('h2').innerText=hh;document.getElementById('m2').innerText=mm;document.getElementById('s2').innerText=ss;}}
+function tick(){let d=t-Date.now();if(d<0)d=0;let dd=String(Math.floor(d/86400000)).padStart(2,'0'),hh=String(Math.floor(d%86400000/3600000)).padStart(2,'0'),mm=String(Math.floor(d%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(d%60000/1000)).padStart(2,'0');document.getElementById('d').innerText=dd;document.getElementById('h').innerText=hh;document.getElementById('m').innerText=mm;document.getElementById('s').innerText=ss;}
 setInterval(tick,1000);tick();
 function toggleMusic(){const a=document.getElementById('lagu');if(!playing){a.play();document.getElementById('musicBtn').innerText='⏸️';playing=true}else{a.pause();document.getElementById('musicBtn').innerText='🎵';playing=false}}
 </script>
