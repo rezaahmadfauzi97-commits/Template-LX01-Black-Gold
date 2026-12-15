@@ -12,7 +12,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;background:#000;width:100%;overflow-x:hidden}
-body{font-family:'Montserrat',sans-serif;background:#0A0A0A;color:#F5F5F5;text-align:center;overflow-x:hidden;padding-bottom:75px;width:100%;max-width:430px;margin:0 auto;position:relative;box-shadow:0 0 40px rgba(0,0,0,.6);min-height:100svh}
+body{font-family:'Montserrat',sans-serif;background:#0A0A0A;color:#F5F5F5;text-align:center;overflow-x:hidden;padding-bottom:20px;width:100%;max-width:430px;margin:0 auto;position:relative;box-shadow:0 0 40px rgba(0,0,0,.6);min-height:100svh}
 body.locked{overflow:hidden}
 .bg-wrap{position:relative;overflow:hidden}
 .bg-wrap:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
@@ -117,7 +117,7 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 .t-item b{font-family:'Cormorant Garamond',serif;font-size:17px;color:#111}
 .t-item p{font-size:13px;line-height:1.6;color:#555;margin-top:4px}
 .rsvp-count{display:flex;gap:10px;margin-bottom:14px}
-.rsvp-count div{flex:1;border-radius:14px;padding:14px 8px;text-align:center;border:1px solid #C9A86A;background:#111}
+.rsvp-count div{flex:1;border-radius:14px;padding:14px 8px;text-align:center;border:1px solid #000;background:#000}
 .rsvp-count b{font-size:28px;display:block;color:#fff}
 .rsvp-count span{font-size:12px;font-weight:700;color:#C9A86A}
 .wish{border:1px solid #C9A86A;border-radius:16px;padding:12px;margin-bottom:10px;background:#111;text-align:left}
@@ -139,12 +139,7 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 .event-date{background:#000;border:1px solid #C9A86A;border-radius:16px;padding:16px;margin:0 6px}
 .event-date b{font-size:18px;color:#fff}
 .event-date p{font-size:12px;letter-spacing:1px;margin-top:8px;color:#C9A86A}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#000;border-top:1px solid #C9A86A;display:flex;z-index:999;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{flex:1;min-width:60px;text-decoration:none;color:#fff;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center}
-.nav a b{display:block;font-size:18px}
-.nav a:active{background:#C9A86A;color:#000}
-.music{position:fixed;right:calc(50% - 200px);bottom:84px;z-index:998;width:48px;height:48px;border-radius:100px;background:#C9A86A;color:#000;border:2px solid #fff;font-size:20px;cursor:pointer}
+.music{position:fixed;right:calc(50% - 200px);bottom:20px;z-index:998;width:48px;height:48px;border-radius:100px;background:#C9A86A;color:#000;border:2px solid #fff;font-size:20px;cursor:pointer}
 .luxury-footer{background:transparent;padding:28px 18px 22px;text-align:center;position:relative;z-index:2;overflow:hidden}
 .luxury-footer .footer-names{font-family:'Great Vibes',cursive;font-size:42px;color:#fff;line-height:1}
 .luxury-footer .footer-date{font-size:11px;letter-spacing:3px;color:#C9A86A;font-weight:700;margin-top:6px}
@@ -321,7 +316,7 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 <div id="rsvp"><div style="text-align:center"><div class="sec-title a-right">RSVP</div><p class="sec-sub a-fade">— KONFIRMASI KEHADIRAN —</p></div>
 <div class="section a-right" style="background:#C9A86A;color:#000">
 <h3 style="text-align:center;color:#000;position:relative;z-index:2">Berikan Ucapan & Doa Restu</h3>
-<div class="rsvp-count"><div><b id="hadirCount" style="color:#000">9</b><span style="color:#000">Hadir</span></div><div><b id="tidakCount" style="color:#000">1</b><span style="color:#000">Tidak Hadir</span></div></div>
+<div class="rsvp-count"><div><b id="hadirCount">9</b><span>Hadir</span></div><div><b id="tidakCount">1</b><span>Tidak Hadir</span></div></div>
 <p style="font-size:12px;text-align:center;opacity:.8;margin-bottom:12px;position:relative;z-index:2">Mohon maaf! Khusus untuk tamu undangan</p>
 <input id="nama" placeholder="Nama" style="background:#fff;color:#000;position:relative;z-index:2">
 <textarea id="ucapan" rows="3" placeholder="Ucapan" style="background:#fff;color:#000;position:relative;z-index:2"></textarea>
@@ -363,15 +358,6 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 <div class="footer-cta" style="position:relative;z-index:2">Mau undangan kaya gini? <a href="https://shopee.co.id/undangandigital.id" target="_blank">Chat kita di Shopee →</a></div>
 </div>
 </div>
-<nav class="nav">
-<a href="#opening"><b>🏠</b><span>Opening</span></a>
-<a href="#mempelai"><b>💍</b><span>Mempelai</span></a>
-<a href="#akad"><b>💒</b><span>Akad</span></a>
-<a href="#resepsi"><b>🎉</b><span>Resepsi</span></a>
-<a href="#galeri"><b>📸</b><span>Galeri</span></a>
-<a href="#rsvp"><b>✅</b><span>RSVP</span></a>
-<a href="#wishes"><b>💬</b><span>Wishes</span></a>
-</nav>
 <script>
 let playing=false;let obs;
 function startObserver(){if(obs)obs.disconnect();obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.a-fade,.a-up,.a-down,.a-left,.a-right,.a-zoom,.a-rotate,.a-blur,.a-pop').forEach(e=>{if(!e.classList.contains('show'))obs.observe(e)});}
