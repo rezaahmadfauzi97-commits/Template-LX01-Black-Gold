@@ -117,9 +117,9 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 .t-item b{font-family:'Cormorant Garamond',serif;font-size:17px;color:#111}
 .t-item p{font-size:13px;line-height:1.6;color:#555;margin-top:4px}
 .rsvp-count{display:flex;gap:10px;margin-bottom:14px}
-.rsvp-count div{flex:1;border-radius:14px;padding:14px 8px;text-align:center;border:1px solid #000;background:#000}
-.rsvp-count b{font-size:28px;display:block;color:#fff}
-.rsvp-count span{font-size:12px;font-weight:700;color:#C9A86A}
+.rsvp-count div{flex:1;border-radius:14px;padding:14px 8px;text-align:center;border:2px solid #fff;background:#fff !important}
+.rsvp-count b{font-size:32px;display:block;color:#000 !important}
+.rsvp-count span{font-size:12px;font-weight:700;color:#000 !important}
 .wish{border:1px solid #C9A86A;border-radius:16px;padding:12px;margin-bottom:10px;background:#111;text-align:left}
 .wish b{font-size:14px;color:#fff}.wish p{font-size:13px;line-height:1.5;margin-top:4px;color:#ddd}.wish small{font-size:11px;color:#888}
 .badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;margin-left:4px}
@@ -316,7 +316,7 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 <div id="rsvp"><div style="text-align:center"><div class="sec-title a-right">RSVP</div><p class="sec-sub a-fade">— KONFIRMASI KEHADIRAN —</p></div>
 <div class="section a-right" style="background:#C9A86A;color:#000">
 <h3 style="text-align:center;color:#000;position:relative;z-index:2">Berikan Ucapan & Doa Restu</h3>
-<div class="rsvp-count"><div><b id="hadirCount">9</b><span>Hadir</span></div><div><b id="tidakCount">1</b><span>Tidak Hadir</span></div></div>
+<div class="rsvp-count"><div style="background:#fff !important"><b id="hadirCount" style="color:#000 !important">9</b><span style="color:#000 !important">Hadir</span></div><div style="background:#fff !important"><b id="tidakCount" style="color:#000 !important">1</b><span style="color:#000 !important">Tidak Hadir</span></div></div>
 <p style="font-size:12px;text-align:center;opacity:.8;margin-bottom:12px;position:relative;z-index:2">Mohon maaf! Khusus untuk tamu undangan</p>
 <input id="nama" placeholder="Nama" style="background:#fff;color:#000;position:relative;z-index:2">
 <textarea id="ucapan" rows="3" placeholder="Ucapan" style="background:#fff;color:#000;position:relative;z-index:2"></textarea>
