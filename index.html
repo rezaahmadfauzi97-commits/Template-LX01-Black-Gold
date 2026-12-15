@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Nadia & Farel - The Wedding</title>
+<meta property="og:title" content="Nadia & Farel - The Wedding">
+<meta property="og:description" content="Sabtu, 20 Juni 2027 | Jakarta. Buka undangan nya ya!">
+<meta property="og:image" content="cover.jpg">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:#000;width:100%;overflow-x:hidden}
+body{font-family:'Montserrat',sans-serif;background:#0A0A0A;color:#F5F5F5;text-align:center;overflow-x:hidden;padding-bottom:75px;width:100%;max-width:430px;margin:0 auto;position:relative;box-shadow:0 0 40px rgba(0,0,0,.6);min-height:100svh}
+body.locked{overflow:hidden}
+.bg-wrap{position:relative;overflow:hidden}
+.bg-wrap:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.bg-wrap > *{position:relative;z-index:1}
+.bg-vows:before{background-image:linear-gradient(rgba(0,0,0,.84),rgba(0,0,0,.84)),url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800')}
+.bg-mempelai:before{background-image:linear-gradient(rgba(28,28,28,.94),rgba(8,8,8,.94)),url('https://images.unsplash.com/photo-1519741497674-611481863552?w=800')}
+.bg-lovestory{background:#EDEDED}
+.bg-lovestory:before{background-image:linear-gradient(rgba(237,237,237,.94),rgba(237,237,237,.94)),url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800')}
+.bg-akad:before{background-image:linear-gradient(rgba(0,0,0,.88),rgba(22,16,5,.88)),url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800')}
+.bg-gift{background:#C9A86A}
+.bg-gift:before{background-image:linear-gradient(rgba(201,168,106,.96),rgba(178,143,88,.96)),url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800')}
+.bg-galeri{background:#F2F2F2}
+.bg-galeri:before{background-image:linear-gradient(rgba(242,242,242,.96),rgba(242,242,242,.96)),url('https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800')}
+.bg-rsvp:before{background-image:linear-gradient(rgba(0,0,0,.86),rgba(0,0,0,.86)),url('https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800')}
+.bg-wishes{background:#141414}
+.bg-wishes:before{background-image:linear-gradient(rgba(20,20,20,.92),rgba(20,20,20,.92)),url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800')}
+.bg-footer:before{background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.88)),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800')}
+@keyframes kenburnsSlow{0%{transform:scale(1.05) translateY(0)}100%{transform:scale(1.22) translateY(-18px)}}
+@keyframes fadeSlow{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes photoReveal{0%{opacity:0;transform:scale(1.15);filter:blur(14px) brightness(.6)}100%{opacity:1;transform:scale(1.05);filter:blur(0) brightness(1)}}
+#cover{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;overflow-y:auto;overflow-x:hidden;display:flex;align-items:flex-end;justify-content:center;padding:18px 18px 26px;transition:transform 1.1s cubic-bezier(.22,1,.36,1),opacity 1.1s ease;background:#000;transform-origin:top center}
+#cover.hide{transform:translateX(-50%) scale(1.25);opacity:0;pointer-events:none}
+.cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.cover-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.05) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.78) 75%,rgba(0,0,0,.95) 100%)}
+.cover-frame{position:absolute;inset:14px;border:1px solid rgba(201,168,106,.8);z-index:2;pointer-events:none}
+.cover-frame:before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,168,106,.4)}
+.cover-content{position:relative;z-index:3;text-align:center;width:100%;max-width:380px;padding:0 10px 4px;margin:0 auto}
+@keyframes luxuryBlur{from{opacity:0;filter:blur(14px);transform:scale(.94) translateY(25px)}to{opacity:1;filter:blur(0);transform:scale(1) translateY(0)}}
+@keyframes luxuryExpand{from{opacity:0;letter-spacing:14px;transform:translateY(-15px)}to{opacity:1;letter-spacing:5px;transform:translateY(0)}}
+@keyframes luxuryZoom{from{opacity:0;transform:scale(0) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes luxuryLine{from{width:0;opacity:0}to{width:120px;opacity:1}}
+.anim-blur{animation:luxuryBlur 2s cubic-bezier(.22,1,.36,1) forwards;opacity:0}
+.anim-expand{animation:luxuryExpand 2.2s cubic-bezier(.22,1,.36,1) forwards;opacity:0}
+.anim-zoom{animation:luxuryZoom 1.8s cubic-bezier(.22,1,.36,1) forwards;opacity:0}
+.anim-line{animation:luxuryLine 1.8s ease forwards;opacity:0}
+.cover-btn{background:linear-gradient(180deg,#F5E6B8,#C9A86A);color:#000;border:2px solid #fff;border-radius:100px;padding:14px 32px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:12px;box-shadow:0 10px 30px rgba(201,168,106,.4)}
+.cover-btn:active{transform:scale(.94)}
+.opening-full{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:0 0 30px;width:100%;max-width:430px;margin:0 auto;z-index:2}
+.opening-bg{position:absolute;inset:0;opacity:0;filter:blur(14px) brightness(.6);transform:scale(1.15)}
+body.opened .opening-bg{animation:photoReveal 3s ease forwards,kenburnsSlow 16s ease-in-out 3s infinite alternate}
+.opening-bg img{width:100%;height:100%;object-fit:cover}
+.opening-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.05) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.78) 75%,rgba(0,0,0,.95) 100%);opacity:0}
+body.opened .opening-overlay{animation:fadeSlow 2s ease .5s forwards}
+.opening-frame{position:absolute;inset:14px;border:1px solid rgba(201,168,106,.7);z-index:2;pointer-events:none;opacity:0}
+body.opened .opening-frame{animation:fadeSlow 2s ease 1s forwards}
+.opening-frame:before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,168,106,.35)}
+.opening-content{position:relative;z-index:3;text-align:center;width:100%;max-width:380px;padding:0 10px;margin:0 auto}
+.seq{opacity:0}
+body.opened .seq1{animation:fadeSlow 2.2s ease 1s forwards}
+body.opened .seq2{animation:fadeSlow 2.5s ease 2s forwards}
+body.opened .seq3{animation:fadeSlow 2.2s ease 3.2s forwards}
+body.opened .seq4{animation:fadeSlow 2.5s ease 4.2s forwards}
+body.opened .seq5{animation:fadeSlow 2s ease 5.2s forwards}
+.opening-content .small{font-size:11px;letter-spacing:3px;color:#C9A86A;font-weight:700}
+.opening-content h2{font-family:'Great Vibes',cursive;font-size:62px;line-height:.9;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.6),0 8px 25px rgba(0,0,0,.9);margin-top:6px}
+.opening-content h2 span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:#F5E6B8;display:block;line-height:1;margin:2px 0}
+.opening-pill{display:inline-block;background:#C9A86A;color:#000;font-size:12px;font-weight:700;padding:7px 16px;border-radius:100px;letter-spacing:1px;margin-top:10px}
+.save-date-box{background:rgba(0,0,0,.65);backdrop-filter:blur(10px);border:1px solid rgba(201,168,106,.7);border-radius:18px;padding:14px 12px;margin-top:12px}
+.save-date-box .save-title{font-size:11px;letter-spacing:3px;color:#C9A86A;font-weight:700}
+.save-date-box .save-date{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;margin-top:4px}
+.save-date-box .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.save-date-box .cd div{background:#C9A86A;border-radius:12px;padding:9px 0}
+.save-date-box .cd b{font-size:22px;display:block;color:#000;line-height:1}
+.save-date-box .cd span{font-size:9px;letter-spacing:1px;color:#000;font-weight:700}
+.section{margin:16px;border:1px solid #C9A86A;border-radius:20px;padding:18px;background:rgba(17,17,17,.92);text-align:left;position:relative;z-index:2;overflow:hidden}
+.section h3{font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:10px;color:#fff}
+.pill{display:inline-block;border:1px solid #C9A86A;border-radius:100px;padding:5px 12px;font-size:12px;font-weight:700;margin:2px;color:#C9A86A}
+input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;padding:12px;margin-bottom:10px;font-family:inherit;background:#111;color:#fff}
+.gallery{columns:2;column-gap:10px}
+.gallery img{width:100%;margin-bottom:10px;object-fit:cover;border-radius:14px;border:1px solid #C9A86A;display:block}
+.gallery img:nth-child(odd){height:190px}
+.gallery img:nth-child(even){height:140px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:34px;margin:26px 0 4px;color:#fff}
+.sec-sub{font-size:11px;letter-spacing:2px;color:#C9A86A;font-weight:700;margin-bottom:10px}
+.btn{display:inline-block;background:#C9A86A;color:#000;padding:12px 22px;border-radius:100px;text-decoration:none;font-weight:700;margin-top:10px;border:none;cursor:pointer}
+.btn:active{transform:scale(.94)}
+.couple-stack{display:block;width:100%;margin:0;padding:0 16px;position:relative;z-index:2}
+.couple-box{display:block;width:100%;border-radius:26px;padding:24px 18px 26px;text-align:center;position:relative;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.45);margin:0 0 18px 0}
+.couple-box:before{content:"";position:absolute;inset:8px;border:1px solid #C9A86A;border-radius:20px;pointer-events:none}
+.couple-box.bride{background:#FFFFFF;color:#111;border:1px solid #C9A86A}
+.couple-box.groom{background:#0A0A0A;color:#fff;border:1px solid #C9A86A;margin-bottom:0}
+.couple-arch{width:170px;height:230px;margin:0 auto;position:relative;z-index:2;border:1px solid #C9A86A;border-radius:100px 100px 16px 16px;padding:6px;background:#000}
+.couple-arch img{width:100%;height:100%;object-fit:cover;border-radius:95px 95px 10px 10px;display:block}
+.couple-box .small{font-size:11px;letter-spacing:3px;font-weight:700;color:#A8822E;margin-top:16px;position:relative;z-index:2}
+.couple-name{font-family:'Great Vibes',cursive;font-size:52px;line-height:1;margin:8px 0 2px;position:relative;z-index:2}
+.couple-box.bride .couple-name{color:#111}
+.couple-box.groom .couple-name{color:#fff}
+.couple-full{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#A8822E;position:relative;z-index:2}
+.couple-parents{font-size:13px;line-height:1.7;margin-top:12px;position:relative;z-index:2}
+.couple-box.bride .couple-parents{color:#555}
+.couple-box.groom .couple-parents{color:#bbb}
+.couple-parents b{color:#111}
+.couple-box.groom .couple-parents b{color:#fff}
+.couple-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 18px 0}
+.couple-divider:before,.couple-divider:after{content:"";width:60px;height:1px;background:#C9A86A}
+.couple-and{width:48px;height:48px;border-radius:100px;background:#C9A86A;color:#000;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;box-shadow:0 8px 20px rgba(201,168,106,.5);border:2px solid #fff}
+.timeline{position:relative;padding-left:22px}
+.timeline:before{content:"";position:absolute;left:7px;top:0;bottom:0;width:1px;background:#C9A86A}
+.t-item{position:relative;margin-bottom:22px;text-align:left}
+.t-item:before{content:"";position:absolute;left:-19px;top:6px;width:11px;height:11px;border-radius:100px;background:#C9A86A;border:2px solid #111;outline:1px solid #C9A86A}
+.t-item img{width:100%;height:120px;object-fit:cover;border-radius:14px;margin-bottom:8px;border:1px solid #C9A86A}
+.t-item b{font-family:'Cormorant Garamond',serif;font-size:17px;color:#111}
+.t-item p{font-size:13px;line-height:1.6;color:#555;margin-top:4px}
+.rsvp-count{display:flex;gap:10px;margin-bottom:14px}
+.rsvp-count div{flex:1;border-radius:14px;padding:14px 8px;text-align:center;border:1px solid #C9A86A;background:#111}
+.rsvp-count b{font-size:28px;display:block;color:#fff}
+.rsvp-count span{font-size:12px;font-weight:700;color:#C9A86A}
+.wish{border:1px solid #C9A86A;border-radius:16px;padding:12px;margin-bottom:10px;background:#111;text-align:left}
+.wish b{font-size:14px;color:#fff}.wish p{font-size:13px;line-height:1.5;margin-top:4px;color:#ddd}.wish small{font-size:11px;color:#888}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;margin-left:4px}
+.badge-hadir{background:#C9A86A;color:#000}.badge-tidak{background:#333;color:#fff}.badge-ragu{background:#222;color:#C9A86A;border:1px solid #C9A86A}
+.modal{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:2000;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal-box{background:#111;width:100%;max-width:430px;border-radius:26px 26px 0 0;padding:22px 18px 28px;max-height:88vh;overflow-y:auto;border:1px solid #C9A86A}
+.gift-card{background:#000;border:1px solid #C9A86A;border-radius:18px;padding:16px;margin-bottom:12px;text-align:center}
+.gift-card b{font-size:16px;color:#fff}
+.gift-card p{font-size:14px;margin:6px 0;line-height:1.6;color:#bbb}
+.copy-btn{background:#C9A86A;color:#000;border:none;padding:10px 18px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;width:100%;margin-top:8px}
+.big-box{margin:16px;background:rgba(17,17,17,.92);border:1px solid #C9A86A;border-radius:26px;padding:22px 14px;position:relative;z-index:2;overflow:hidden}
+.big-box .inner{border:1px dashed #C9A86A;border-radius:18px;padding:16px 8px;position:relative;z-index:2}
+.divider{display:flex;align-items:center;gap:10px;margin:22px 6px;color:#C9A86A;font-size:12px;letter-spacing:2px;font-weight:700}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:#C9A86A}
+.event-title{font-family:'Cormorant Garamond',serif;font-size:34px;margin:6px 0 14px;color:#fff}
+.event-date{background:#000;border:1px solid #C9A86A;border-radius:16px;padding:16px;margin:0 6px}
+.event-date b{font-size:18px;color:#fff}
+.event-date p{font-size:12px;letter-spacing:1px;margin-top:8px;color:#C9A86A}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#000;border-top:1px solid #C9A86A;display:flex;z-index:999;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:1;min-width:60px;text-decoration:none;color:#fff;padding:8px 4px 7px;font-size:11px;white-space:nowrap;display:block;text-align:center}
+.nav a b{display:block;font-size:18px}
+.nav a:active{background:#C9A86A;color:#000}
+.music{position:fixed;right:calc(50% - 200px);bottom:84px;z-index:998;width:48px;height:48px;border-radius:100px;background:#C9A86A;color:#000;border:2px solid #fff;font-size:20px;cursor:pointer}
+.luxury-footer{background:transparent;padding:28px 18px 22px;text-align:center;position:relative;z-index:2;overflow:hidden}
+.luxury-footer .footer-names{font-family:'Great Vibes',cursive;font-size:42px;color:#fff;line-height:1}
+.luxury-footer .footer-date{font-size:11px;letter-spacing:3px;color:#C9A86A;font-weight:700;margin-top:6px}
+.luxury-footer .footer-line{width:60px;height:1px;background:#C9A86A;margin:18px auto}
+.luxury-footer .footer-copy{font-size:12px;letter-spacing:1.5px;color:#ddd;line-height:1.8}
+.luxury-footer .footer-copy b{color:#fff}
+.luxury-footer .footer-love{font-size:12px;letter-spacing:1.5px;color:#ddd;margin-top:2px}
+.luxury-footer .footer-love span{color:#C9A86A}
+.luxury-footer .footer-icons{display:flex;justify-content:center;gap:12px;margin-top:18px}
+.luxury-footer .footer-icons a{width:42px;height:42px;border-radius:100px;border:1px solid #C9A86A;background:#111;display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none}
+.luxury-footer .footer-icons a:active{transform:scale(.9);background:#C9A86A}
+.luxury-footer .footer-cta{margin-top:18px;font-size:11px;color:#ddd}
+.luxury-footer .footer-cta a{color:#C9A86A;font-weight:700;text-decoration:none}
+.a-fade{opacity:0;visibility:hidden;transition:opacity 3.5s ease,visibility 3.5s}
+.a-fade.show{opacity:1;visibility:visible}
+.a-up{opacity:0;visibility:hidden;transform:translateY(100px);transition:opacity 3.5s ease,transform 3.5s cubic-bezier(.22,1,.36,1),visibility 3.5s}
+.a-up.show{opacity:1;visibility:visible;transform:translateY(0)}
+.a-down{opacity:0;visibility:hidden;transform:translateY(-100px);transition:opacity 3.5s ease,transform 3.5s cubic-bezier(.22,1,.36,1),visibility 3.5s}
+.a-down.show{opacity:1;visibility:visible;transform:translateY(0)}
+.a-left{opacity:0;visibility:hidden;transform:translateX(-110px);transition:opacity 3.5s ease,transform 3.5s cubic-bezier(.22,1,.36,1),visibility 3.5s}
+.a-left.show{opacity:1;visibility:visible;transform:translateX(0)}
+.a-right{opacity:0;visibility:hidden;transform:translateX(110px);transition:opacity 3.5s ease,transform 3.5s cubic-bezier(.22,1,.36,1),visibility 3.5s}
+.a-right.show{opacity:1;visibility:visible;transform:translateX(0)}
+.a-zoom{opacity:0;visibility:hidden;transform:scale(.75);transition:opacity 3.5s ease,transform 3.5s cubic-bezier(.22,1,.36,1),visibility 3.5s}
+.a-zoom.show{opacity:1;visibility:visible;transform:scale(1)}
+.a-rotate{opacity:0;visibility:hidden;transform:scale(.85) rotate(-6deg);transition:opacity 3.5s ease,transform 3.5s cubic-bezier(.22,1,.36,1),visibility 3.5s}
+.a-rotate.show{opacity:1;visibility:visible;transform:scale(1) rotate(0)}
+.a-blur{opacity:0;visibility:hidden;filter:blur(18px);transform:translateY(45px);transition:opacity 3.8s ease,filter 3.8s ease,transform 3.8s ease,visibility 3.8s}
+.a-blur.show{opacity:1;visibility:visible;filter:blur(0);transform:translateY(0)}
+.a-pop{opacity:0;visibility:hidden;transform:scale(.5);transition:opacity 3.2s ease,transform 3.2s cubic-bezier(.34,1.3,.64,1),visibility 3.2s}
+.a-pop.show{opacity:1;visibility:visible;transform:scale(1)}
+</style>
+</head>
+<body class="locked">
+<button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
+<audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
+<div id="cover">
+<img class="cover-bg" src="cover.jpg">
+<div class="cover-overlay"></div>
+<div class="cover-frame"></div>
+<div class="cover-content">
+<div class="anim-zoom" style="animation-delay:.3s;width:52px;height:52px;border:1px solid #C9A86A;border-radius:100px;margin:0 auto;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)">
+<span style="font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:1px;color:#F5E6B8">N &nbsp;•&nbsp; F</span>
+</div>
+<p class="anim-expand" style="font-size:11px;color:#E8D5A3;font-weight:700;margin-top:10px;animation-delay:.9s">— THE WEDDING OF —</p>
+<div class="anim-blur" style="animation-delay:1.5s">
+<div style="font-family:'Great Vibes',cursive;font-size:66px;line-height:.9;margin-top:4px;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.6),0 8px 25px rgba(0,0,0,.9)">Nadia</div>
+<div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:#F5E6B8;line-height:1;margin:1px 0;text-shadow:0 2px 10px rgba(0,0,0,.9)">&</div>
+<div style="font-family:'Great Vibes',cursive;font-size:66px;line-height:.9;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.6),0 8px 25px rgba(0,0,0,.9)">Farel</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0">
+<div class="anim-line" style="height:1px;background:#C9A86A;animation-delay:2.2s"></div>
+<span class="anim-zoom" style="color:#C9A86A;font-size:12px;animation-delay:2.4s">◆</span>
+<div class="anim-line" style="height:1px;background:#C9A86A;animation-delay:2.2s"></div>
+</div>
+<div class="anim-blur" style="animation-delay:2.7s">
+<span style="display:inline-block;background:rgba(201,168,106,.95);color:#000;font-size:12px;font-weight:700;padding:6px 16px;border-radius:100px;letter-spacing:1px">Sabtu, 20 Juni 2027 • Jakarta</span>
+</div>
+<div class="anim-blur" style="animation-delay:3.1s;margin-top:10px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border:1px solid rgba(201,168,106,.6);border-radius:14px;padding:10px">
+<p style="font-size:10px;letter-spacing:2px;color:#C9A86A">KEPADA YTH. BAPAK / IBU / SAUDARA/I</p>
+<b id="toNameCover" style="font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;display:block;margin-top:1px">Budi</b>
+</div>
+<div class="anim-blur" style="animation-delay:3.6s">
+<button onclick="bukaUndangan()" class="cover-btn">✉️ Buka Undangan</button>
+</div>
+<div class="anim-blur" style="animation-delay:4s;margin-top:10px">
+<span style="display:inline-block;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid rgba(201,168,106,.5);color:#E8D5A3;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:5px 12px;border-radius:100px">Made by undangandigital.id</span>
+</div>
+</div>
+</div>
+<div id="opening" class="opening-full">
+<div class="opening-bg"><img src="cover.jpg"></div>
+<div class="opening-overlay"></div>
+<div class="opening-frame"></div>
+<div class="opening-content">
+<p class="small seq seq1">— THE WEDDING OF —</p>
+<h2 class="seq seq2">Nadia<span>&</span>Farel</h2>
+<div class="seq seq3"><span class="opening-pill">Sabtu, 20 Juni 2027 • Jakarta</span></div>
+<div class="save-date-box seq seq4">
+<p class="save-title">✦ SAVE THE DATE ✦</p>
+<p class="save-date">Sabtu, 20 Juni 2027</p>
+<div class="cd">
+<div><b id="d">00</b><span>DAYS</span></div>
+<div><b id="h">00</b><span>HOURS</span></div>
+<div><b id="m">00</b><span>MINUTES</span></div>
+<div><b id="s">00</b><span>SECONDS</span></div>
+</div>
+</div>
+<p class="seq seq5" style="font-size:11px;color:#C9A86A;margin-top:10px">✦ Scroll ke bawah untuk lihat detail acara ✦</p>
+</div>
+</div>
+<div class="bg-wrap bg-vows" style="padding:8px 0">
+<div id="quote" class="section a-left" style="text-align:center;padding:20px 18px 22px">
+<div style="width:170px;margin:0 auto 16px;position:relative;z-index:2">
+<div style="width:170px;height:230px;border:1px solid #C9A86A;border-radius:100px 100px 18px 18px;padding:6px;background:#000">
+<img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600" style="width:100%;height:100%;object-fit:cover;border-radius:95px 95px 12px 12px;display:block">
+</div>
+<div style="position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:#C9A86A;color:#000;font-size:10px;font-weight:700;letter-spacing:2px;padding:5px 14px;border-radius:100px;white-space:nowrap;border:2px solid #000">✦ SETIA SELAMANYA ✦</div>
+</div>
+<h3 style="margin-top:18px;position:relative;z-index:2">Our Vows</h3>
+<p style="line-height:1.8;color:#ddd;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;position:relative;z-index:2">"Dan Kami menciptakan kamu berpasang-pasangan, agar kamu saling mengenal, saling menjaga, dan saling mencintai dalam ridha-Nya."</p>
+<b style="display:block;margin-top:14px;color:#C9A86A;letter-spacing:2px;font-size:12px;position:relative;z-index:2">Q.S. AN-NABA : 8</b>
+<div style="width:40px;height:1px;background:#C9A86A;margin:16px auto"></div>
+<p style="font-size:13px;line-height:1.7;color:#bbb;position:relative;z-index:2">Dua hati yang dipertemukan bukan karena kebetulan,<br>tapi karena Allah sudah menuliskan nama kita<br>di langit yang sama, sejak jauh sebelum kita saling mengenal.</p>
+<p style="margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;line-height:1.7;color:#F5E6B8;position:relative;z-index:2">"Setia itu bukan hanya saat bahagia,<br>tapi memilih untuk tetap tinggal,<br>saat dunia bilang untuk pergi."</p>
+<p style="margin-top:12px;font-size:11px;letter-spacing:2px;color:#C9A86A;font-weight:700;position:relative;z-index:2">— NADIA & FAREL —</p>
+</div>
+</div>
+<div class="bg-wrap bg-mempelai" style="padding:8px 0 16px">
+<div id="mempelai">
+<div style="text-align:center"><div class="sec-title a-down">Mempelai</div><p class="sec-sub a-fade">— DUA HATI, SATU TUJUAN —</p></div>
+<div class="couple-stack">
+<div class="couple-box bride a-up">
+<div class="couple-arch"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600"></div>
+<p class="small">THE BRIDE</p>
+<div class="couple-name">Nadia</div>
+<div class="couple-full">Nadia Putri, S.E.</div>
+<p class="couple-parents">Putri Kedua dari<br><b>Bapak H. Andi & Ibu Hj. Maya</b></p>
+<span class="pill" style="margin-top:10px">@nadia.putri</span>
+</div>
+<div class="couple-divider a-zoom"><span class="couple-and">&</span></div>
+<div class="couple-box groom a-up">
+<div class="couple-arch"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600"></div>
+<p class="small">THE GROOM</p>
+<div class="couple-name">Farel</div>
+<div class="couple-full">Farel Akbar, S.T.</div>
+<p class="couple-parents">Putra Pertama dari<br><b>Bapak H. Rizal & Ibu Hj. Dewi</b></p>
+<span class="pill" style="margin-top:10px">@farel.akbar</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-wrap bg-lovestory" style="padding:8px 0">
+<div class="section" style="background:rgba(255,255,255,.92)"><h3 class="a-up" style="position:relative;z-index:2;color:#111">Our Love Story</h3>
+<div class="timeline" style="position:relative;z-index:2">
+<div class="t-item a-up"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600"><b>2022 • First Meet</b><p>Ketemu di acara kantor, Farel sok cool padahal salting.</p></div>
+<div class="t-item a-up"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600"><b>2024 • Jadian</b><p>Ditembak pas ulang tahun Nadia, langsung IYA!</p></div>
+<div class="t-item a-up"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600"><b>2026 • Lamaran</b><p>Farel lamaran di depan keluarga, Nadia nangis bahagia.</p></div>
+<div class="t-item a-up"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600"><b>2027 • Married!</b><p>Dan sekarang kita nikah! Makasih udah jadi bagian cerita kita.</p></div>
+</div>
+</div>
+</div>
+<div class="bg-wrap bg-akad" style="padding:8px 0">
+<div id="akad">
+<div class="big-box a-rotate">
+<div class="inner">
+<div class="event-title">Akad Nikah</div>
+<div class="event-date"><b>SABTU, 20 JUNI 2027 • 09.00 - 11.00 WIB</b><p>HOTEL MULIA, JAKARTA</p></div>
+<div style="display:flex;gap:10px;margin:16px 6px;align-items:stretch">
+<div style="background:#fff;border:1px solid #C9A86A;border-radius:14px;padding:10px;width:110px;flex-shrink:0"><img style="width:100%" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=Hotel+Mulia+Jakarta"><p style="font-size:10px;margin-top:6px;color:#000">SCAN FOR LOCATION</p></div>
+<div style="flex:1;background:#C9A86A;border-radius:16px;padding:12px;color:#000"><small style="font-size:11px;letter-spacing:1px">COUNTDOWN TO OUR BIG DAY</small><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px"><div style="background:#fff;border-radius:10px;padding:8px 0"><b id="d2" style="font-size:22px;display:block">00</b><span style="font-size:10px">DAYS</span></div><div style="background:#fff;border-radius:10px;padding:8px 0"><b id="h2" style="font-size:22px;display:block">00</b><span style="font-size:10px">H</span></div><div style="background:#fff;border-radius:10px;padding:8px 0"><b id="m2" style="font-size:22px;display:block">00</b><span style="font-size:10px">M</span></div><div style="background:#fff;border-radius:10px;padding:8px 0"><b id="s2" style="font-size:22px;display:block">00</b><span style="font-size:10px">S</span></div></div></div>
+</div>
+<div class="divider">✦ SAVE THE DATE ✦</div>
+<div id="resepsi" class="a-blur">
+<div class="event-title">Resepsi</div>
+<div class="event-date"><b>SABTU, 20 JUNI 2027 • 11.00 - 13.00 WIB</b><p>HOTEL MULIA, JAKARTA</p><a class="btn" href="https://maps.google.com/?q=Hotel+Mulia+Jakarta" target="_blank">📍 Buka Maps</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-wrap bg-gift" style="padding:8px 0">
+<div class="section a-pop" style="text-align:center;background:rgba(0,0,0,.85)"><h3 style="text-align:center;position:relative;z-index:2">Wedding Gift</h3><p style="text-align:center;font-size:14px;line-height:1.6;color:#ddd;position:relative;z-index:2">Kehadiran kamu udah hadiah terindah buat kita.<br>Tapi kalo mau kasih tanda sayang, boleh banget lewat sini.</p><button class="btn" onclick="openGift()" style="position:relative;z-index:2">🎁 Buka Wedding Gift</button></div>
+</div>
+<div class="bg-wrap bg-galeri" style="padding:8px 0">
+<div id="galeri"><div style="text-align:center"><div class="sec-title a-down" style="color:#111">Our Moments</div><p class="sec-sub a-fade">— TAP FOTO BUAT ZOOM —</p></div><div style="padding:0 16px"><div class="gallery">
+<img class="a-up" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600">
+<img class="a-up" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600">
+<img class="a-up" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600">
+<img class="a-up" src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600">
+<img class="a-up" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600">
+<img class="a-up" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600">
+<img class="a-up" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600">
+<img class="a-up" src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600">
+</div></div></div>
+</div>
+<div class="bg-wrap bg-rsvp" style="padding:8px 0">
+<div id="rsvp"><div style="text-align:center"><div class="sec-title a-right">RSVP</div><p class="sec-sub a-fade">— KONFIRMASI KEHADIRAN —</p></div>
+<div class="section a-right" style="background:#C9A86A;color:#000">
+<h3 style="text-align:center;color:#000;position:relative;z-index:2">Berikan Ucapan & Doa Restu</h3>
+<div class="rsvp-count"><div><b id="hadirCount" style="color:#000">9</b><span style="color:#000">Hadir</span></div><div><b id="tidakCount" style="color:#000">1</b><span style="color:#000">Tidak Hadir</span></div></div>
+<p style="font-size:12px;text-align:center;opacity:.8;margin-bottom:12px;position:relative;z-index:2">Mohon maaf! Khusus untuk tamu undangan</p>
+<input id="nama" placeholder="Nama" style="background:#fff;color:#000;position:relative;z-index:2">
+<textarea id="ucapan" rows="3" placeholder="Ucapan" style="background:#fff;color:#000;position:relative;z-index:2"></textarea>
+<select id="hadir" style="background:#fff;color:#000;position:relative;z-index:2"><option value="hadir">Hadir - Konfirmasi Kehadiran</option><option value="ragu">InsyaAllah Hadir</option><option value="tidak">Maaf, Tidak Bisa Hadir</option></select>
+<button onclick="kirimRSVP()" style="width:100%;background:#000;color:#C9A86A;border:none;padding:14px;border-radius:100px;font-weight:700;position:relative;z-index:2">Kirim</button>
+</div>
+</div>
+</div>
+<div class="bg-wrap bg-wishes" style="padding:8px 0">
+<div id="wishes"><div style="text-align:center"><div class="sec-title a-fade">Wishes</div><p class="sec-sub a-fade">— DOA DARI MEREKA —</p></div>
+<div class="section a-up" style="background:#111"><h3><span id="wishCount">10</span> Ucapan Masuk</h3><div id="wishList">
+<div class="wish"><b>Rani</b><span class="badge badge-hadir">Hadir</span><small> • Baru aja</small><p>Happy wedding Nadia & Farel! Samawa ya!</p></div>
+<div class="wish"><b>Dita</b><span class="badge badge-hadir">Hadir</span><small> • Baru aja</small><p>Finallyyy! Selamat yaa!</p></div>
+<div class="wish"><b>Fajar</b><span class="badge badge-tidak">Tidak Hadir</span><small> • Baru aja</small><p>Selamat Farel! Maaf gabisa dateng!</p></div>
+</div></div>
+</div>
+</div>
+<div class="modal" id="giftModal" onclick="if(event.target===this) closeGift()">
+<div class="modal-box">
+<div style="text-align:center"><h3 style="font-family:'Cormorant Garamond',serif;font-size:26px;margin:8px 0;color:#fff">Wedding Gift</h3><p style="font-size:13px;line-height:1.6;color:#bbb">Makasih banyak atas doa & hadiahnya!</p></div>
+<div class="gift-card"><b>Rekening Mempelai Wanita</b><p>BCA<br><b style="font-size:20px;color:#C9A86A">123 456 7890</b><br>a.n Nadia Putri</p><button class="copy-btn" onclick="copyGift('1234567890','Rek Nadia')">Salin No. Rek Nadia</button></div>
+<div class="gift-card"><b>Rekening Mempelai Pria</b><p>BCA<br><b style="font-size:20px;color:#C9A86A">987 654 3210</b><br>a.n Farel Akbar</p><button class="copy-btn" onclick="copyGift('9876543210','Rek Farel')">Salin No. Rek Farel</button></div>
+<div class="gift-card"><b>Kirim Hadiah Fisik</b><p>Jl. Sudirman No. 12, Jakarta Selatan<br>12120</p><button class="copy-btn" onclick="copyGift('Jl. Sudirman No. 12, Jakarta Selatan 12120','Alamat')">Salin Alamat</button></div>
+<button onclick="closeGift()" style="width:100%;background:#000;color:#C9A86A;border:1px solid #C9A86A;padding:13px;border-radius:100px;font-weight:700;cursor:pointer">Tutup</button>
+</div>
+</div>
+<div class="bg-wrap bg-footer">
+<div class="luxury-footer a-fade">
+<div class="footer-names" style="position:relative;z-index:2">Nadia & Farel</div>
+<div class="footer-date" style="position:relative;z-index:2">20 JUNI 2027 • JAKARTA</div>
+<div class="footer-line"></div>
+<div class="footer-copy" style="position:relative;z-index:2">Copyright 2026 © <b>undangandigital.id</b><br>All Rights Reserved.</div>
+<div class="footer-love" style="position:relative;z-index:2">Dibuat dengan <span>♥</span> oleh <b style="color:#fff">undangandigital.id</b></div>
+<div class="footer-icons" style="position:relative;z-index:2">
+<a href="https://shopee.co.id/undangandigital.id" target="_blank">🌐</a>
+<a href="https://instagram.com/undangandigital.id" target="_blank">📸</a>
+<a href="https://wa.me/6280000000000" target="_blank">💬</a>
+</div>
+<div class="footer-cta" style="position:relative;z-index:2">Mau undangan kaya gini? <a href="https://shopee.co.id/undangandigital.id" target="_blank">Chat kita di Shopee →</a></div>
+</div>
+</div>
+<nav class="nav">
+<a href="#opening"><b>🏠</b><span>Opening</span></a>
+<a href="#mempelai"><b>💍</b><span>Mempelai</span></a>
+<a href="#akad"><b>💒</b><span>Akad</span></a>
+<a href="#resepsi"><b>🎉</b><span>Resepsi</span></a>
+<a href="#galeri"><b>📸</b><span>Galeri</span></a>
+<a href="#rsvp"><b>✅</b><span>RSVP</span></a>
+<a href="#wishes"><b>💬</b><span>Wishes</span></a>
+</nav>
+<script>
+let playing=false;let obs;
+function startObserver(){if(obs)obs.disconnect();obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.a-fade,.a-up,.a-down,.a-left,.a-right,.a-zoom,.a-rotate,.a-blur,.a-pop').forEach(e=>{if(!e.classList.contains('show'))obs.observe(e)});}
+function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');document.body.classList.add('opened');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true;setTimeout(startObserver,400);}
+function openGift(){document.getElementById('giftModal').classList.add('open')}
+function closeGift(){document.getElementById('giftModal').classList.remove('open')}
+function copyGift(t,n){navigator.clipboard.writeText(t).then(()=>alert(n+' udah ke-copy!')).catch(()=>alert(t))}
+let hadirN=9,tidakN=1;
+function kirimRSVP(){let n=document.getElementById('nama').value.trim()||'Tamu';let u=document.getElementById('ucapan').value.trim();let s=document.getElementById('hadir').value;if(!u){alert('Isi ucapan dulu ya!');return}let label='Hadir',cls='badge-hadir';if(s==='tidak'){tidakN++;document.getElementById('tidakCount').innerText=tidakN;label='Tidak Hadir';cls='badge-tidak'}else if(s==='ragu'){label='InsyaAllah';cls='badge-ragu'}else{hadirN++;document.getElementById('hadirCount').innerText=hadirN}addWish(n,u,label,cls);alert('Makasih '+n+'! Udah ke kirim');document.getElementById('nama').value='';document.getElementById('ucapan').value='';document.getElementById('wishes').scrollIntoView({behavior:'smooth'})}
+function addWish(n,t,label,cls){let list=document.getElementById('wishList');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>'+n+'</b>'+(label?'<span class="badge '+cls+'">'+label+'</span>':'')+'<small> • Baru aja</small><p>'+t.replace(/</g,'&lt;')+'</p>';list.prepend(d);let c=document.getElementById('wishCount');c.innerText=parseInt(c.innerText)+1}
+const p=new URLSearchParams(location.search);if(p.get('to')){let n=p.get('to');document.getElementById('toNameCover').innerText=n;document.getElementById('nama').value=n}
+const t=new Date('2027-06-20T09:00:00+07:00').getTime();
+function tick(){let d=t-Date.now();if(d<0)d=0;let dd=String(Math.floor(d/86400000)).padStart(2,'0'),hh=String(Math.floor(d%86400000/3600000)).padStart(2,'0'),mm=String(Math.floor(d%3600000/60000)).padStart(2,'0'),ss=String(Math.floor(d%60000/1000)).padStart(2,'0');document.getElementById('d').innerText=dd;document.getElementById('h').innerText=hh;document.getElementById('m').innerText=mm;document.getElementById('s').innerText=ss;if(document.getElementById('d2')){document.getElementById('d2').innerText=dd;document.getElementById('h2').innerText=hh;document.getElementById('m2').innerText=mm;document.getElementById('s2').innerText=ss;}}
+setInterval(tick,1000);tick();
+function toggleMusic(){const a=document.getElementById('lagu');if(!playing){a.play();document.getElementById('musicBtn').innerText='⏸️';playing=true}else{a.pause();document.getElementById('musicBtn').innerText='🎵';playing=false}}
+</script>
+</body>
+</html>
