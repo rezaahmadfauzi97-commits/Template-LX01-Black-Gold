@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sender Kit - Nadia & Farel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;background:#0A0A0A;color:#F5F5F5;max-width:430px;margin:0 auto;padding:16px;padding-bottom:40px}
+.header{text-align:center;border:1px solid #C9A86A;border-radius:20px;padding:22px 16px;background:#111;margin-bottom:16px}
+.header h1{font-family:'Great Vibes',cursive;font-size:48px;line-height:1;color:#fff}
+.header p{font-size:11px;letter-spacing:3px;color:#C9A86A;font-weight:700;margin-top:8px}
+.header span{display:inline-block;background:#C9A86A;color:#000;font-size:12px;font-weight:700;padding:6px 14px;border-radius:100px;margin-top:10px}
+.gen{background:#C9A86A;border-radius:20px;padding:18px;color:#000;margin-bottom:16px}
+.gen h3{font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:10px}
+.gen label{font-size:12px;font-weight:700}
+.gen input{width:100%;border:none;border-radius:12px;padding:13px;margin:8px 0 10px;font-family:inherit;font-size:15px;background:#fff;color:#000}
+.gen .linkbox{background:#fff;border-radius:12px;padding:12px;font-size:13px;word-break:break-all;line-height:1.5;color:#000;min-height:44px}
+.gen button{width:100%;background:#000;color:#C9A86A;border:none;padding:13px;border-radius:100px;font-weight:700;margin-top:10px;cursor:pointer;font-family:inherit}
+.gen button:active{transform:scale(.97)}
+.card{background:#111;border:1px solid #C9A86A;border-radius:20px;padding:18px;margin-bottom:14px}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;margin-bottom:4px}
+.card small{font-size:11px;color:#C9A86A;letter-spacing:1px;font-weight:700}
+.card pre{white-space:pre-wrap;word-wrap:break-word;font-family:'Montserrat',sans-serif;font-size:13px;line-height:1.7;color:#ddd;margin:12px 0;background:#000;border-radius:12px;padding:12px;border:1px solid #333}
+.copy{background:#C9A86A;color:#000;border:none;width:100%;padding:12px;border-radius:100px;font-weight:700;cursor:pointer;font-family:inherit}
+.copy:active{transform:scale(.97)}
+.tips{background:#111;border:1px dashed #C9A86A;border-radius:20px;padding:18px}
+.tips h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:8px}
+.tips p{font-size:13px;line-height:1.7;color:#bbb}
+.tips b{color:#fff}
+.footer{text-align:center;margin-top:20px;font-size:11px;color:#888;letter-spacing:1px}
+.footer b{color:#C9A86A}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>Nadia & Farel</h1>
+<p>SENDER KIT</p>
+<span>Sabtu, 20 Juni 2027 • Jakarta</span>
+<p style="font-size:12px;letter-spacing:0;color:#bbb;margin-top:10px;line-height:1.6">Tinggal ketik nama tamu di bawah,<br>link nya jadi otomatis!<br>Terus copy template nya, kirim ke WA!</p>
+</div>
+
+<div class="gen">
+<h3>🔗 Generator Link Undangan</h3>
+<label>Nama Tamu:</label>
+<input id="namaTamu" placeholder="Contoh: Budi Santoso" oninput="buatLink()" value="Budi">
+<label>Link Undangan Kamu:</label>
+<div class="linkbox" id="hasilLink">https://undangan-nadia-farel-final.vercel.app/?to=Budi</div>
+<button onclick="copyLink()">📋 Copy Link Undangan</button>
+<button onclick="copyLinkWA()" style="background:#fff;color:#000">💬 Copy Link + Teks Pendek WA</button>
+</div>
+
+<div class="card">
+<h3>1. Keluarga / Orang Tua</h3><small>FORMAL • SOPAN</small>
+<pre id="t1">Assalamu'alaikum Wr. Wb. 🙏
+
+Kepada Yth. Bapak/Ibu/Saudara/i [NAMA]
+
+Dengan hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara Pernikahan kami:
+
+Nadia & Farel
+Sabtu, 20 Juni 2027
+Hotel Mulia, Jakarta
+
+Undangan lengkapnya bisa dibuka di sini ya:
+👉 https://undangan-nadia-farel-final.vercel.app/?to=[LINK-NAMA]
+
+Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Mohon konfirmasi kehadiran melalui RSVP di dalam undangan ya.
+
+Terima kasih 🙏
+
+Hormat kami,
+Nadia & Farel</pre>
+<button class="copy" onclick="copyTeks('t1')">📋 Copy Template Ini</button>
+</div>
+
+<div class="card">
+<h3>2. Temen Dekat</h3><small>SANTAI • HYPE</small>
+<pre id="t2">WOYYY [NAMA]!! 😭🔥
+
+Akhirnyaaa gue nikah!! Jangan kaget ya!
+
+Nadia & Farel
+Sabtu, 20 Juni 2027
+Hotel Mulia, Jakarta
+
+Undangan nya di sini, dibuka ya, ada nama lo di dalem nya!
+👉 https://undangan-nadia-farel-final.vercel.app/?to=[LINK-NAMA]
+
+Wajib dateng! Isi RSVP nya juga ya, biar gue tau lo Hadir / gak!
+
+Ditunggu yaa! Jangan sampe gak dateng! 🥹❤️
+
+- Nadia & Farel -</pre>
+<button class="copy" onclick="copyTeks('t2')">📋 Copy Template Ini</button>
+</div>
+
+<div class="card">
+<h3>3. Temen Kantor / Kenalan</h3><small>SOPAN • FRIENDLY</small>
+<pre id="t3">Halo [NAMA]! 😊
+
+Apa kabar? Semoga sehat selalu ya!
+
+Aku mau ngabarin, aku & Farel mau nikah nih! 🥰
+
+Sabtu, 20 Juni 2027 | Hotel Mulia, Jakarta
+
+Ini undangan nya, boleh dibuka ya:
+👉 https://undangan-nadia-farel-final.vercel.app/?to=[LINK-NAMA]
+
+Ditunggu kehadiran nya ya, jangan lupa isi RSVP di dalam undangan!
+
+Thank you so much! ✨
+
+- Nadia & Farel -</pre>
+<button class="copy" onclick="copyTeks('t3')">📋 Copy Template Ini</button>
+</div>
+
+<div class="card">
+<h3>4. Grup WA</h3><small>GRUP KELUARGA / GRUP TEMEN</small>
+<pre id="t4">Halo semuanya! 👋❤️
+
+Dengan penuh bahagia, kami mengundang kalian semua ke pernikahan kami:
+
+Nadia & Farel
+Sabtu, 20 Juni 2027
+Hotel Mulia, Jakarta
+
+Undangan digital nya bisa dibuka di sini:
+👉 https://undangan-nadia-farel-final.vercel.app/?to=Tamu-Undangan
+
+Jangan lupa isi RSVP nya ya, biar kita bisa siapin tempat duduk nya!
+
+See you di hari bahagia kita! 🥰
+
+- Nadia & Farel -</pre>
+<button class="copy" onclick="copyTeks('t4')">📋 Copy Template Ini</button>
+</div>
+
+<div class="card">
+<h3>5. Reminder H-7</h3><small>BUAT YANG BELUM RSVP</small>
+<pre id="t5">Halo [NAMA]! 😊
+
+H-7 menuju hari bahagia kita nih! 🥹
+
+Nadia & Farel | Sabtu, 20 Juni 2027
+
+Barangkali kemarin kelewat, ini undangan nya lagi ya:
+👉 https://undangan-nadia-farel-final.vercel.app/?to=[LINK-NAMA]
+
+Boleh tolong isi RSVP nya ya, Hadir / Tidak Hadir? Biar kita bisa data in.
+
+Ditunggu yaa! ❤️</pre>
+<button class="copy" onclick="copyTeks('t5')">📋 Copy Template Ini</button>
+</div>
+
+<div class="card">
+<h3>6. Reminder H-1</h3><small>SEHARI SEBELUM ACARA</small>
+<pre id="t6">Besokkk!! 🥳🔥
+
+Halo [NAMA]!
+Besok kita nikah! Jangan lupa dateng ya!
+
+Sabtu, 20 Juni 2027 | 09.00 WIB | Hotel Mulia, Jakarta
+
+Detail alamat + maps nya ada di undangan ini:
+👉 https://undangan-nadia-farel-final.vercel.app/?to=[LINK-NAMA]
+
+Sampai ketemu besok! ❤️
+
+- Nadia & Farel -</pre>
+<button class="copy" onclick="copyTeks('t6')">📋 Copy Template Ini</button>
+</div>
+
+<div class="card">
+<h3>7. Caption IG / Story</h3><small>INSTAGRAM • TIKTOK</small>
+<pre id="t7">Finally, the day we prayed for is coming! 🥹❤️
+
+Nadia & Farel
+20 . 06 . 2027 | Jakarta
+
+Save the date, be part of our story!
+Undangan: https://undangan-nadia-farel-final.vercel.app/?to=Tamu-Undangan
+
+#NadiaFarel #NadiaFarelMenikah #WeddingInvitation</pre>
+<button class="copy" onclick="copyTeks('t7')">📋 Copy Template Ini</button>
+</div>
+
+<div class="tips">
+<h3>💡 Cara Kirim Biar Nama nya Ganti Otomatis</h3>
+<p>1. Ketik <b>Nama Tamu</b> di kotak generator di atas<br>
+2. Link nya langsung berubah, klik <b>Copy Link</b><br>
+3. Klik <b>Copy Template</b> yang mau dikirim<br>
+4. Paste di WA, ganti <b>[NAMA]</b> nya pake nama tamu nya<br>
+5. Spasi di link ganti <b>-</b>, contoh: <b>?to=Kak-Rani</b><br><br>
+<b>Tips:</b> Kirim jam 10 pagi / 8 malam, jangan jam tidur! Kirim 1 per 1, jangan broadcast barengan, biar gak ke-ban WA!</p>
+</div>
+
+<div class="footer">SENDER KIT • <b>NADIA & FAREL</b> • Made by undangandigital.id</div>
+
+<script>
+function getNama(){
+let n=document.getElementById('namaTamu').value.trim()||'Tamu-Undangan';
+let linkNama=n.replace(/\s+/g,'-');
+return {nama:n, linkNama:linkNama};
+}
+function buatLink(){
+let d=getNama();
+document.getElementById('hasilLink').innerText='https://undangan-nadia-farel-final.vercel.app/?to='+d.linkNama;
+}
+function copyLink(){
+let d=getNama();
+let link='https://undangan-nadia-farel-final.vercel.app/?to='+d.linkNama;
+navigator.clipboard.writeText(link).then(()=>alert('Link ke-copy! Buat '+d.nama));
+}
+function copyLinkWA(){
+let d=getNama();
+let link='https://undangan-nadia-farel-final.vercel.app/?to='+d.linkNama;
+let teks='Halo '+d.nama+'! 😊\n\nNadia & Farel mau nikah nih! Sabtu, 20 Juni 2027 di Hotel Mulia, Jakarta.\n\nUndangan nya di sini ya, ada nama kamu di dalem nya:\n👉 '+link+'\n\nDitunggu kehadiran nya ya! Jangan lupa isi RSVP nya! ❤️\n\n- Nadia & Farel -';
+navigator.clipboard.writeText(teks).then(()=>alert('Teks WA ke-copy! Buat '+d.nama+'! Tinggal paste!'));
+}
+function copyTeks(id){
+let d=getNama();
+let t=document.getElementById(id).innerText;
+t=t.replaceAll('[NAMA]',d.nama).replaceAll('[LINK-NAMA]',d.linkNama);
+navigator.clipboard.writeText(t).then(()=>alert('Template ke-copy! Buat '+d.nama+'! Tinggal paste ke WA!'));
+}
+buatLink();
+</script>
+</body>
+</html>
