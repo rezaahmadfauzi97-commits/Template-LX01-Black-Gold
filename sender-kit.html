@@ -4,232 +4,369 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sender Kit - Nadia & Farel</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Montserrat',sans-serif;background:#0A0A0A;color:#F5F5F5;max-width:430px;margin:0 auto;padding:16px;padding-bottom:40px}
-.header{text-align:center;border:1px solid #C9A86A;border-radius:20px;padding:22px 16px;background:#111;margin-bottom:16px}
-.header h1{font-family:'Great Vibes',cursive;font-size:48px;line-height:1;color:#fff}
-.header p{font-size:11px;letter-spacing:3px;color:#C9A86A;font-weight:700;margin-top:8px}
-.header span{display:inline-block;background:#C9A86A;color:#000;font-size:12px;font-weight:700;padding:6px 14px;border-radius:100px;margin-top:10px}
-.gen{background:#C9A86A;border-radius:20px;padding:18px;color:#000;margin-bottom:16px}
-.gen h3{font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:10px}
-.gen label{font-size:12px;font-weight:700}
-.gen input{width:100%;border:none;border-radius:12px;padding:13px;margin:8px 0 10px;font-family:inherit;font-size:15px;background:#fff;color:#000}
-.gen .linkbox{background:#fff;border-radius:12px;padding:12px;font-size:13px;word-break:break-all;line-height:1.5;color:#000;min-height:44px}
-.gen button{width:100%;background:#000;color:#C9A86A;border:none;padding:13px;border-radius:100px;font-weight:700;margin-top:10px;cursor:pointer;font-family:inherit}
-.gen button:active{transform:scale(.97)}
-.card{background:#111;border:1px solid #C9A86A;border-radius:20px;padding:18px;margin-bottom:14px}
-.card h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;margin-bottom:4px}
-.card small{font-size:11px;color:#C9A86A;letter-spacing:1px;font-weight:700}
-.card pre{white-space:pre-wrap;word-wrap:break-word;font-family:'Montserrat',sans-serif;font-size:13px;line-height:1.7;color:#ddd;margin:12px 0;background:#000;border-radius:12px;padding:12px;border:1px solid #333}
-.copy{background:#C9A86A;color:#000;border:none;width:100%;padding:12px;border-radius:100px;font-weight:700;cursor:pointer;font-family:inherit}
-.copy:active{transform:scale(.97)}
-.tips{background:#111;border:1px dashed #C9A86A;border-radius:20px;padding:18px}
-.tips h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:8px}
-.tips p{font-size:13px;line-height:1.7;color:#bbb}
-.tips b{color:#fff}
-.footer{text-align:center;margin-top:20px;font-size:11px;color:#888;letter-spacing:1px}
-.footer b{color:#C9A86A}
+body{font-family:'Montserrat',sans-serif;background:#0A0A0A;color:#F5F5F5;padding:20px 16px 40px;max-width:560px;margin:0 auto}
+h1{font-family:'Great Vibes',cursive;font-size:52px;line-height:1.1;text-align:center;margin:10px 0 4px;font-weight:400;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.sub{text-align:center;font-size:12px;letter-spacing:2px;color:#C9A86A;font-weight:700;margin-bottom:18px}
+.card{background:#111;border:1.5px solid #C9A86A;border-radius:20px;padding:18px;margin-bottom:14px}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:8px;font-weight:600;color:#fff}
+label{font-size:11px;font-weight:700;letter-spacing:1px;color:#C9A86A}
+input,select,textarea{width:100%;border:1.5px solid #C9A86A;border-radius:12px;padding:12px;margin:6px 0 12px;font-family:inherit;background:#000;color:#fff;font-size:14px}
+input::placeholder,textarea::placeholder{color:#888}
+.linkbox{background:#000;border:1.5px dashed #C9A86A;border-radius:12px;padding:12px;font-size:13px;word-break:break-all;margin-bottom:10px;color:#F5E6B8}
+.btn{width:100%;background:#25D366;color:#fff;border:none;padding:15px;border-radius:100px;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:8px;box-shadow:0 5px 0 #1a9c4a}
+.btn:active{transform:scale(.97);box-shadow:0 2px 0 #1a9c4a}
+.btn2{width:100%;background:#fff;color:#111;border:2px solid #C9A86A;padding:12px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:8px}
+.btn-dark{width:100%;background:#C9A86A;color:#000;border:none;padding:14px;border-radius:100px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:8px}
+.tab{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tab button{flex:1;white-space:nowrap;border:1.5px solid #C9A86A;background:#000;color:#C9A86A;border-radius:100px;padding:9px 10px;font-weight:700;font-size:12px;cursor:pointer}
+.tab button.active{background:#C9A86A;color:#000}
+.preview{background:#000;border-radius:14px;padding:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;margin-bottom:12px;border:1.5px solid #C9A86A;color:#ddd}
+.guest{display:flex;gap:8px;align-items:center;background:#000;border:1.5px solid #C9A86A;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.guest.done{opacity:.55}
+.guest.done b{text-decoration:line-through}
+.guest input{width:20px;height:20px;accent-color:#C9A86A;margin:0}
+.guest b{flex:1;text-align:left;line-height:1.3;color:#fff}
+.guest button{background:none;border:none;font-size:16px;cursor:pointer;padding:4px}
+.tip{font-size:12px;line-height:1.6;opacity:.8;color:#bbb}
+.tip b{color:#fff}
+.hint{font-size:11px;opacity:.7;margin:-8px 0 10px;color:#aaa}
+.progress{height:10px;background:#333;border-radius:100px;overflow:hidden;margin:8px 0 12px;border:1.5px solid #C9A86A}
+.progress div{height:100%;background:#25D366;transition:width .4s}
+.bulk-box{position:sticky;top:10px;z-index:5;background:#C9A86A;color:#000;border-radius:16px;padding:14px;margin-bottom:14px;display:none}
+.bulk-box b{font-size:15px}
+.bulk-box p{font-size:12px;opacity:.9;margin:4px 0 10px}
+.bulk-box .btn{margin-bottom:0}
 </style>
 </head>
 <body>
 
-<div class="header">
-<h1>Nadia & Farel</h1>
-<p>SENDER KIT</p>
-<span>Sabtu, 20 Juni 2027 • Jakarta</span>
-<p style="font-size:12px;letter-spacing:0;color:#bbb;margin-top:10px;line-height:1.6">Tinggal ketik nama tamu di bawah,<br>link nya jadi otomatis!<br>Terus copy template nya, kirim ke WA!</p>
-</div>
+<h1>Nadia<br>& Farel</h1>
+<p class="sub">✦ SENDER KIT • SABTU, 20 JUNI 2027 • HOTEL MULIA, JAKARTA ✦</p>
 
-<div class="gen">
-<h3>🔗 Generator Link Undangan</h3>
-<label>Nama Tamu:</label>
-<input id="namaTamu" placeholder="Contoh: Budi Santoso" oninput="buatLink()" value="Budi">
-<label>Link Undangan Kamu:</label>
-<div class="linkbox" id="hasilLink">https://undangan-nadia-farel-final.vercel.app/?to=Budi</div>
-<button onclick="copyLink()">📋 Copy Link Undangan</button>
-<button onclick="copyLinkWA()" style="background:#fff;color:#000">💬 Copy Link + Teks Pendek WA</button>
+<div class="bulk-box" id="bulkBar">
+<b id="bulkTitle">Kirim ke Tamu 1 dari 10</b>
+<p id="bulkName">Kak Rani • 0812xxxx</p>
+<button class="btn" onclick="sendBulkNext()">💚 Buka WA Tamu Ini & Tandai Terkirim</button>
+<button class="btn2" style="margin-top:8px;margin-bottom:0;background:#fff" onclick="cancelBulk()">✖️ Berhenti Kirim Massal</button>
 </div>
 
 <div class="card">
-<h3>1. Keluarga / Orang Tua</h3><small>FORMAL • SOPAN</small>
-<pre id="t1">Assalamu'alaikum Wr. Wb. 🙏
+<h3>📋 1. Tempel Daftar Tamu Sekaligus</h3>
+<p class="tip" style="margin-bottom:8px">Tempel dari Excel / WA / Notes! Format per baris:<br><b>Nama - Nomor WA</b><br>Contoh:<br>Kak Rani - 081234567890<br>Bu Dita - 081298765432</p>
+<label>DAFTAR TAMU (SATU TAMU PER BARIS)</label>
+<textarea id="bulkInput" rows="6" placeholder="Kak Rani - 081234567890&#10;Bu Dita - 081298765432&#10;Fajar - 082112345678"></textarea>
+<button class="btn-dark" onclick="addBulk()">➕ Tambah Semua Tamu ke Daftar</button>
+<p class="tip">Atau tambah satu-satu di bawah kalo cuma 1 tamu.</p>
+</div>
 
-Kepada Yth. Bapak/Ibu/Saudara/i [NAMA]
+<div class="card">
+<h3>🔗 2. Tambah 1 Tamu</h3>
+<label>LINK UTAMA UNDANGAN</label>
+<input id="baseLink" value="https://undangan-nadia-farel-final.vercel.app/">
+<label>NAMA TAMU</label>
+<input id="guestName" placeholder="Contoh: Kak Rani" oninput="genLink()">
+<label>NOMOR WA TAMU</label>
+<input id="guestPhone" placeholder="Contoh: 081234567890" inputmode="numeric" oninput="genLink()">
+<p class="hint">Boleh 08... atau 62... otomatis dibenerin.</p>
+<label>LINK JADI:</label>
+<div class="linkbox" id="finalLink">Isi nama tamu dulu ya...</div>
+<button class="btn-dark" onclick="copyLink()">📋 Salin Link</button>
+<button class="btn2" onclick="addGuest()">➕ Tambah 1 Tamu</button>
+</div>
 
-Dengan hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara Pernikahan kami:
+<div class="card">
+<h3>💬 3. Kata-kata Undangan</h3>
+<div class="tab">
+<button class="active" onclick="setTpl('santai',this)">😎 Santai</button>
+<button onclick="setTpl('formal',this)">🙏 Formal</button>
+<button onclick="setTpl('keluarga',this)">👨‍👩‍👧 Keluarga</button>
+<button onclick="setTpl('temen',this)">🔥 Temen</button>
+</div>
+<div class="preview" id="previewMsg"></div>
+<button class="btn" onclick="openWA()">💚 Kirim ke WA Tamu di Atas</button>
+<button class="btn2" onclick="copyMsg()">📋 Salin Pesan Aja</button>
+</div>
+
+<div class="card">
+<h3>✅ 4. Daftar Tamu & Kirim Massal</h3>
+<p class="tip"><span id="sentCount">0</span> terkirim dari <span id="totalCount">0</span> tamu</p>
+<div class="progress"><div id="progressBar" style="width:0%"></div></div>
+<button class="btn" onclick="startBulk()">🚀 Kirim ke Semua Tamu (Satu per Satu)</button>
+<button class="btn2" onclick="copyAllLinks()">📋 Salin Semua Link Tamu</button>
+<div id="guestList" style="margin-top:12px"></div>
+<button class="btn2" onclick="clearDone()">🧹 Hapus yang udah terkirim</button>
+<button class="btn2" onclick="clearAll()">🗑️ Hapus Semua Daftar</button>
+</div>
+
+<div class="card">
+<h3>📌 5. Caption Buat Story / IG</h3>
+<div class="preview">✨ WE'RE GETTING MARRIED!
 
 Nadia & Farel
 Sabtu, 20 Juni 2027
 Hotel Mulia, Jakarta
 
-Undangan lengkapnya bisa dibuka di sini ya:
-👉 https://undangan-nadia-farel-final.vercel.app/?to=[LINK-NAMA]
+Undangan lengkap nya di bio ya!
+See you there! 🥹✨
 
-Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
-
-Mohon konfirmasi kehadiran melalui RSVP di dalam undangan ya.
-
-Terima kasih 🙏
-
-Hormat kami,
-Nadia & Farel</pre>
-<button class="copy" onclick="copyTeks('t1')">📋 Copy Template Ini</button>
+#NadiaFarelWedding #20Juni2027</div>
+<button class="btn2" onclick="copyText(this.parentElement.querySelector('.preview').innerText,'Caption')">📋 Salin Caption</button>
 </div>
 
-<div class="card">
-<h3>2. Temen Dekat</h3><small>SANTAI • HYPE</small>
-<pre id="t2">WOYYY [NAMA]!! 😭🔥
-
-Akhirnyaaa gue nikah!! Jangan kaget ya!
-
-Nadia & Farel
-Sabtu, 20 Juni 2027
-Hotel Mulia, Jakarta
-
-Undangan nya di sini, dibuka ya, ada nama lo di dalem nya!
-👉 https://undangan-nadia-farel-final.vercel.app/?to=[LINK-NAMA]
-
-Wajib dateng! Isi RSVP nya juga ya, biar gue tau lo Hadir / gak!
-
-Ditunggu yaa! Jangan sampe gak dateng! 🥹❤️
-
-- Nadia & Farel -</pre>
-<button class="copy" onclick="copyTeks('t2')">📋 Copy Template Ini</button>
-</div>
-
-<div class="card">
-<h3>3. Temen Kantor / Kenalan</h3><small>SOPAN • FRIENDLY</small>
-<pre id="t3">Halo [NAMA]! 😊
+<script>
+let curTpl='santai';
+let guests=JSON.parse(localStorage.getItem('nadia_farel_guests')||'[]');
+let bulkIndex=-1;
+function cleanPhone(p){
+  p=(p||'').replace(/[^0-9]/g,'');
+  if(p.startsWith('0')) p='62'+p.slice(1);
+  if(p.startsWith('62')) return p;
+  if(p) return '62'+p;
+  return '';
+}
+function showPhone(p){
+  if(!p) return 'No WA';
+  if(p.startsWith('62')) return '0'+p.slice(2);
+  return p;
+}
+function getLinkFor(name){
+  let base=document.getElementById('baseLink').value.trim().replace(/\/$/,'')+'/';
+  if(!name) return base;
+  return base+'?to='+encodeURIComponent(name);
+}
+function getLink(){ return getLinkFor(document.getElementById('guestName').value.trim()); }
+function genLink(){
+  document.getElementById('finalLink').innerText=getLink();
+  updatePreview();
+}
+function copyLink(){ navigator.clipboard.writeText(getLink()).then(()=>alert('Link ke-copy! 💚')); }
+function templatesFor(name){
+  let n=name||document.getElementById('guestName').value.trim()||'Kamu';
+  let link=getLinkFor(n);
+  return {
+santai:`Halo ${n}! 🫶✨
 
 Apa kabar? Semoga sehat selalu ya!
 
-Aku mau ngabarin, aku & Farel mau nikah nih! 🥰
+Aku mau kabarin kabar bahagia nih, aku Nadia & Farel insyaAllah mau menikah 🥹
 
-Sabtu, 20 Juni 2027 | Hotel Mulia, Jakarta
+Mohon doa restu nya ya, dan kalo berkenan kami tunggu kehadiran ${n} di hari bahagia kami:
 
-Ini undangan nya, boleh dibuka ya:
-👉 https://undangan-nadia-farel-final.vercel.app/?to=[LINK-NAMA]
+💒 Sabtu, 20 Juni 2027
+🕘 Akad: 09.00 - 11.00 WIB
+🎉 Resepsi: 11.00 - 13.00 WIB
+📍 Hotel Mulia, Jakarta
 
-Ditunggu kehadiran nya ya, jangan lupa isi RSVP di dalam undangan!
+Undangan lengkap nya bisa dibuka di sini ya:
+${link}
 
-Thank you so much! ✨
+Makasih banyak ${n}, ditunggu ya! 🙏✨
+- Nadia & Farel -`,
+formal:`Assalamualaikum Warahmatullahi Wabarakatuh
 
-- Nadia & Farel -</pre>
-<button class="copy" onclick="copyTeks('t3')">📋 Copy Template Ini</button>
-</div>
+Yth. Bapak / Ibu / Saudara/i
+${n}
 
-<div class="card">
-<h3>4. Grup WA</h3><small>GRUP KELUARGA / GRUP TEMEN</small>
-<pre id="t4">Halo semuanya! 👋❤️
+Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak / Ibu / Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:
 
-Dengan penuh bahagia, kami mengundang kalian semua ke pernikahan kami:
+Nadia Putri, S.E.
+& Farel Akbar, S.T.
 
-Nadia & Farel
-Sabtu, 20 Juni 2027
-Hotel Mulia, Jakarta
+Yang insyaAllah akan dilaksanakan pada:
+📅 Sabtu, 20 Juni 2027
+🕘 Akad Nikah: 09.00 - 11.00 WIB
+🎉 Resepsi: 11.00 - 13.00 WIB
+📍 Hotel Mulia, Jakarta
 
-Undangan digital nya bisa dibuka di sini:
-👉 https://undangan-nadia-farel-final.vercel.app/?to=Tamu-Undangan
+Undangan lengkap dapat dilihat melalui:
+${link}
 
-Jangan lupa isi RSVP nya ya, biar kita bisa siapin tempat duduk nya!
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.
 
-See you di hari bahagia kita! 🥰
+Atas kehadiran serta doa nya, kami ucapkan terima kasih.
 
-- Nadia & Farel -</pre>
-<button class="copy" onclick="copyTeks('t4')">📋 Copy Template Ini</button>
-</div>
+Wassalamualaikum Warahmatullahi Wabarakatuh
 
-<div class="card">
-<h3>5. Reminder H-7</h3><small>BUAT YANG BELUM RSVP</small>
-<pre id="t5">Halo [NAMA]! 😊
+Hormat kami,
+Nadia & Farel`,
+keluarga:`Halo ${n}! 👨‍👩‍👧✨
 
-H-7 menuju hari bahagia kita nih! 🥹
+Keluarga kita mau nambah anggota baru nih!
 
-Nadia & Farel | Sabtu, 20 Juni 2027
+Dengan bahagia kami mengabarkan, Nadia & Farel insyaAllah akan menikah dan kami ingin ${n} jadi bagian dari hari bahagia ini 🥹
 
-Barangkali kemarin kelewat, ini undangan nya lagi ya:
-👉 https://undangan-nadia-farel-final.vercel.app/?to=[LINK-NAMA]
+📅 Sabtu, 20 Juni 2027
+🕘 Akad: 09.00 - 11.00 WIB
+🎉 Resepsi: 11.00 - 13.00 WIB
+📍 Hotel Mulia, Jakarta
 
-Boleh tolong isi RSVP nya ya, Hadir / Tidak Hadir? Biar kita bisa data in.
+Undangan lengkap nya di sini ya:
+${link}
 
-Ditunggu yaa! ❤️</pre>
-<button class="copy" onclick="copyTeks('t5')">📋 Copy Template Ini</button>
-</div>
+Pokoknya wajib dateng ya ${n}, kita kumpul bareng! Ditunggu kehadiran nya 🙏✨
 
-<div class="card">
-<h3>6. Reminder H-1</h3><small>SEHARI SEBELUM ACARA</small>
-<pre id="t6">Besokkk!! 🥳🔥
+- Keluarga Nadia & Farel -`,
+temen:`WOYYY ${n}!! 🔥😭✨
 
-Halo [NAMA]!
-Besok kita nikah! Jangan lupa dateng ya!
-
-Sabtu, 20 Juni 2027 | 09.00 WIB | Hotel Mulia, Jakarta
-
-Detail alamat + maps nya ada di undangan ini:
-👉 https://undangan-nadia-farel-final.vercel.app/?to=[LINK-NAMA]
-
-Sampai ketemu besok! ❤️
-
-- Nadia & Farel -</pre>
-<button class="copy" onclick="copyTeks('t6')">📋 Copy Template Ini</button>
-</div>
-
-<div class="card">
-<h3>7. Caption IG / Story</h3><small>INSTAGRAM • TIKTOK</small>
-<pre id="t7">Finally, the day we prayed for is coming! 🥹❤️
+FINALLY! GUE NIKAH WOY!
 
 Nadia & Farel
-20 . 06 . 2027 | Jakarta
+📅 Sabtu, 20 Juni 2027
+📍 Hotel Mulia, Jakarta
 
-Save the date, be part of our story!
-Undangan: https://undangan-nadia-farel-final.vercel.app/?to=Tamu-Undangan
+Undangan nya nih, buka ya!
+${link}
 
-#NadiaFarel #NadiaFarelMenikah #WeddingInvitation</pre>
-<button class="copy" onclick="copyTeks('t7')">📋 Copy Template Ini</button>
-</div>
+LO WAJIB DATENG! Gak ada alasan sibuk, gak ada alasan mager! 😤
 
-<div class="tips">
-<h3>💡 Cara Kirim Biar Nama nya Ganti Otomatis</h3>
-<p>1. Ketik <b>Nama Tamu</b> di kotak generator di atas<br>
-2. Link nya langsung berubah, klik <b>Copy Link</b><br>
-3. Klik <b>Copy Template</b> yang mau dikirim<br>
-4. Paste di WA, ganti <b>[NAMA]</b> nya pake nama tamu nya<br>
-5. Spasi di link ganti <b>-</b>, contoh: <b>?to=Kak-Rani</b><br><br>
-<b>Tips:</b> Kirim jam 10 pagi / 8 malam, jangan jam tidur! Kirim 1 per 1, jangan broadcast barengan, biar gak ke-ban WA!</p>
-</div>
-
-<div class="footer">SENDER KIT • <b>NADIA & FAREL</b> • Made by undangandigital.id</div>
-
-<script>
-function getNama(){
-let n=document.getElementById('namaTamu').value.trim()||'Tamu-Undangan';
-let linkNama=n.replace(/\s+/g,'-');
-return {nama:n, linkNama:linkNama};
+Ditunggu ya, jangan sampe gak dateng, awas aja! 🥳
+- Nadia & Farel -`
+  }
 }
-function buatLink(){
-let d=getNama();
-document.getElementById('hasilLink').innerText='https://undangan-nadia-farel-final.vercel.app/?to='+d.linkNama;
+function setTpl(t,btn){
+  curTpl=t;
+  document.querySelectorAll('.tab button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  updatePreview();
 }
-function copyLink(){
-let d=getNama();
-let link='https://undangan-nadia-farel-final.vercel.app/?to='+d.linkNama;
-navigator.clipboard.writeText(link).then(()=>alert('Link ke-copy! Buat '+d.nama));
+function updatePreview(){
+  document.getElementById('previewMsg').innerText=templatesFor()[curTpl];
 }
-function copyLinkWA(){
-let d=getNama();
-let link='https://undangan-nadia-farel-final.vercel.app/?to='+d.linkNama;
-let teks='Halo '+d.nama+'! 😊\n\nNadia & Farel mau nikah nih! Sabtu, 20 Juni 2027 di Hotel Mulia, Jakarta.\n\nUndangan nya di sini ya, ada nama kamu di dalem nya:\n👉 '+link+'\n\nDitunggu kehadiran nya ya! Jangan lupa isi RSVP nya! ❤️\n\n- Nadia & Farel -';
-navigator.clipboard.writeText(teks).then(()=>alert('Teks WA ke-copy! Buat '+d.nama+'! Tinggal paste!'));
+function copyMsg(){ navigator.clipboard.writeText(templatesFor()[curTpl]).then(()=>alert('Pesan ke-copy! 💚')); }
+function copyText(txt,label){ navigator.clipboard.writeText(txt).then(()=>alert(label+' ke-copy! 💚')); }
+function openWAFor(g){
+  let msg=encodeURIComponent(templatesFor(g.name)[curTpl]);
+  let phone=cleanPhone(g.phone||document.getElementById('guestPhone').value);
+  if(phone) window.open('https://wa.me/'+phone+'?text='+msg,'_blank');
+  else window.open('https://wa.me/?text='+msg,'_blank');
 }
-function copyTeks(id){
-let d=getNama();
-let t=document.getElementById(id).innerText;
-t=t.replaceAll('[NAMA]',d.nama).replaceAll('[LINK-NAMA]',d.linkNama);
-navigator.clipboard.writeText(t).then(()=>alert('Template ke-copy! Buat '+d.nama+'! Tinggal paste ke WA!'));
+function openWA(){
+  let name=document.getElementById('guestName').value.trim();
+  let phone=document.getElementById('guestPhone').value;
+  openWAFor({name:name,phone:phone});
+  if(name){
+    let f=guests.find(g=>g.name.toLowerCase()===name.toLowerCase());
+    if(!f) guests.push({name:name,phone:cleanPhone(phone),done:true});
+    else f.done=true;
+    saveGuests();
+  }
 }
-buatLink();
+function addBulk(){
+  let txt=document.getElementById('bulkInput').value.trim();
+  if(!txt){alert('Tempel daftar tamu dulu met!');return}
+  let lines=txt.split('\n');
+  let added=0, skipped=0;
+  lines.forEach(line=>{
+    line=line.trim();
+    if(!line) return;
+    let parts=line.split(/[-,;|]/);
+    let name='', phone='';
+    if(parts.length>=2){
+      name=parts[0].trim();
+      phone=cleanPhone(parts.slice(1).join(' '));
+    } else {
+      let m=line.match(/^(.*?)\s+(\+?62|0\d[\d\s\-]*)$/);
+      if(m){ name=m[1].trim(); phone=cleanPhone(m[2]); }
+      else { name=line; phone=''; }
+    }
+    if(!name) return;
+    if(guests.find(g=>g.name.toLowerCase()===name.toLowerCase())){ skipped++; return; }
+    guests.push({name:name,phone:phone,done:false});
+    added++;
+  });
+  saveGuests();
+  document.getElementById('bulkInput').value='';
+  alert(added+' tamu berhasil ditambah! 💚'+(skipped?'\n'+skipped+' udah ada, di skip ya.':''));
+  document.getElementById('guestList').scrollIntoView({behavior:'smooth'});
+}
+function addGuest(){
+  let n=document.getElementById('guestName').value.trim();
+  let ph=cleanPhone(document.getElementById('guestPhone').value);
+  if(!n){alert('Isi nama tamu dulu!');return}
+  if(guests.find(g=>g.name.toLowerCase()===n.toLowerCase())){alert('Udah ada di daftar!');return}
+  guests.push({name:n,phone:ph,done:false});
+  saveGuests();
+  document.getElementById('guestName').value='';
+  document.getElementById('guestPhone').value='';
+  genLink();
+}
+function startBulk(){
+  let pending=guests.filter(g=>!g.done);
+  if(!pending.length){alert('Semua tamu udah terkirim! 🎉');return}
+  bulkIndex=guests.findIndex(g=>!g.done);
+  showBulkBar();
+}
+function showBulkBar(){
+  let pending=guests.filter(g=>!g.done);
+  if(!pending.length){
+    cancelBulk();
+    alert('SEMUA TAMU UDAH TERKIRIM! 🎉✨\nMantap met, beres!');
+    return;
+  }
+  let total=guests.length;
+  let sent=guests.filter(g=>g.done).length;
+  let g=guests[bulkIndex];
+  document.getElementById('bulkBar').style.display='block';
+  document.getElementById('bulkTitle').innerText='Kirim ke Tamu '+(sent+1)+' dari '+total;
+  document.getElementById('bulkName').innerText=g.name+' • '+(g.phone?showPhone(g.phone):'No WA - pilih kontak manual');
+  document.getElementById('bulkBar').scrollIntoView({behavior:'smooth'});
+}
+function sendBulkNext(){
+  let g=guests[bulkIndex];
+  if(!g) return;
+  openWAFor(g);
+  g.done=true;
+  saveGuests();
+  let next=guests.findIndex((x,i)=>!x.done && i>bulkIndex);
+  if(next===-1) next=guests.findIndex(x=>!x.done);
+  if(next===-1){
+    setTimeout(()=>{cancelBulk(); alert('SEMUA TAMU UDAH TERKIRIM! 🎉✨');},800);
+    return;
+  }
+  bulkIndex=next;
+  showBulkBar();
+}
+function cancelBulk(){ bulkIndex=-1; document.getElementById('bulkBar').style.display='none'; }
+function renderGuests(){
+  let list=document.getElementById('guestList');
+  let total=guests.length;
+  let sent=guests.filter(g=>g.done).length;
+  document.getElementById('totalCount').innerText=total;
+  document.getElementById('sentCount').innerText=sent;
+  document.getElementById('progressBar').style.width=(total?Math.round(sent/total*100):0)+'%';
+  if(!total){list.innerHTML='<p class="tip">Belum ada tamu. Tempel daftar tamu di atas ya!</p>';return}
+  list.innerHTML='';
+  guests.forEach((g,i)=>{
+    let d=document.createElement('div');
+    d.className='guest'+(g.done?' done':'');
+    d.innerHTML=`<input type="checkbox" ${g.done?'checked':''} onchange="toggleGuest(${i})"><b>${g.name}<br><span style="font-size:11px;opacity:.7">${g.phone?showPhone(g.phone):'No WA'}</span></b><button onclick="sendOne(${i})" title="Kirim WA">💚</button><button onclick="copyGuestLink(${i})">📋</button><button onclick="delGuest(${i})">🗑️</button>`;
+    list.appendChild(d);
+  });
+}
+function toggleGuest(i){guests[i].done=!guests[i].done;saveGuests()}
+function delGuest(i){guests.splice(i,1);saveGuests()}
+function copyGuestLink(i){
+  let link=getLinkFor(guests[i].name);
+  navigator.clipboard.writeText(link).then(()=>alert('Link '+guests[i].name+' ke-copy!'));
+}
+function copyAllLinks(){
+  if(!guests.length){alert('Belum ada tamu!');return}
+  let txt=guests.map(g=>g.name+' - '+getLinkFor(g.name)).join('\n');
+  navigator.clipboard.writeText(txt).then(()=>alert('Semua link ke-copy! 💚'));
+}
+function sendOne(i){
+  bulkIndex=i;
+  openWAFor(guests[i]);
+  guests[i].done=true;
+  saveGuests();
+}
+function clearDone(){guests=guests.filter(g=>!g.done);saveGuests()}
+function clearAll(){if(confirm('Hapus semua daftar tamu?')){guests=[];saveGuests();cancelBulk();}}
+function saveGuests(){localStorage.setItem('nadia_farel_guests',JSON.stringify(guests));renderGuests()}
+genLink();renderGuests();
 </script>
 </body>
 </html>
