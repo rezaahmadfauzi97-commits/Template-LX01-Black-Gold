@@ -14,13 +14,15 @@ body{font-family:'Montserrat',sans-serif;background:#0A0A0A;color:#F5F5F5;text-a
 body.locked{overflow:hidden}
 #goldThread{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:3px;background:rgba(201,168,106,.15);z-index:1500}
 #goldThreadBar{height:100%;width:0;background:linear-gradient(90deg,#8a6d35,#F5E6B8,#C9A86A)}
-.bg-wrap{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 0%,rgba(201,168,106,.14),transparent 55%),linear-gradient(180deg,#14110B,#0A0A0A)}
+.pattern{background-color:#0B0906;background-image:radial-gradient(circle at 50% 0%,rgba(201,168,106,.16),transparent 55%),radial-gradient(rgba(201,168,106,.13) 1px,transparent 1.6px),radial-gradient(rgba(201,168,106,.07) 1px,transparent 1.6px);background-size:100% 100%,26px 26px,26px 26px;background-position:0 0,0 0,13px 13px}
+.bg-wrap{position:relative;overflow:hidden}
 .bg-wrap>*{position:relative;z-index:1}
 @keyframes fadeSlow{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes sealSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes foilShine{0%{background-position:-200% center}100%{background-position:200% center}}
-@keyframes glowPulse{0%,100%{box-shadow:0 0 40px rgba(201,168,106,.25)}50%{box-shadow:0 0 70px rgba(201,168,106,.45)}}
-#cover{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:26px 18px;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity 1s ease;background:radial-gradient(circle at 50% 32%,rgba(201,168,106,.22),transparent 55%),linear-gradient(180deg,#17130C,#050505)}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 40px rgba(201,168,106,.22)}50%{box-shadow:0 0 75px rgba(201,168,106,.42)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#cover{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:26px 18px;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity 1s ease}
 #cover.hide{transform:translateX(-50%) scale(1.18);opacity:0;pointer-events:none}
 .cover-frame{position:absolute;inset:14px;border:1px solid rgba(201,168,106,.8);z-index:2;pointer-events:none}
 .cover-frame:before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,168,106,.4)}
@@ -29,16 +31,23 @@ body.locked{overflow:hidden}
 .seal-ring{position:absolute;inset:0;border-radius:100px;border:1px dashed rgba(201,168,106,.9);animation:sealSpin 24s linear infinite}
 .seal-core{position:absolute;inset:7px;border-radius:100px;background:radial-gradient(circle at 35% 30%,#F5E6B8,#C9A86A 55%,#8a6d35);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:1px;color:#1a1405;box-shadow:0 8px 24px rgba(201,168,106,.45);transition:transform .7s ease,opacity .7s ease}
 #cover.opening .seal-core{transform:scale(1.5);opacity:0}
-.monogram-arch{width:190px;height:250px;margin:0 auto;border:1.5px solid #C9A86A;border-radius:120px 120px 18px 18px;padding:8px;background:rgba(0,0,0,.35);animation:glowPulse 4s ease-in-out infinite}
-.monogram-inner{width:100%;height:100%;border:1px solid rgba(201,168,106,.55);border-radius:112px 112px 12px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 50% 38%,rgba(201,168,106,.20),transparent 65%)}
-.mono-letter{font-family:'Great Vibes',cursive;font-size:74px;line-height:.85}
-.mono-and{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:#F5E6B8;line-height:1}
-.mono-date{font-size:10px;letter-spacing:3px;color:#C9A86A;font-weight:700;margin-top:10px}
+.arch-stage{position:relative;width:250px;margin:0 auto}
+.arch-echo{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:230px;height:285px;border:1px solid rgba(201,168,106,.28);border-radius:140px 140px 20px 20px}
+.arch-echo2{position:absolute;left:50%;top:28px;transform:translateX(-50%);width:262px;height:300px;border:1px solid rgba(201,168,106,.14);border-radius:160px 160px 22px 22px}
+.monogram-arch{position:relative;width:198px;height:252px;margin:0 auto;border:1.5px solid #C9A86A;border-radius:124px 124px 18px 18px;padding:8px;background:linear-gradient(180deg,rgba(38,30,16,.92),rgba(8,7,5,.96));animation:glowPulse 4s ease-in-out infinite,floaty 6s ease-in-out infinite}
+.monogram-inner{width:100%;height:100%;border:1px solid rgba(201,168,106,.55);border-radius:116px 116px 12px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(201,168,106,.24),transparent 65%),radial-gradient(rgba(201,168,106,.16) 1px,transparent 1.5px);background-size:100% 100%,18px 18px}
+.mono-logo{position:relative;width:150px;height:105px}
+.mono-n{position:absolute;left:6px;top:0;font-family:'Great Vibes',cursive;font-size:96px;line-height:1}
+.mono-f{position:absolute;right:2px;top:14px;font-family:'Great Vibes',cursive;font-size:96px;line-height:1;opacity:.92}
+.mono-and{position:absolute;left:50%;top:38px;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:#F5E6B8;z-index:2;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.mono-line{width:54px;height:1px;background:linear-gradient(90deg,transparent,#C9A86A,transparent);margin:8px auto}
+.mono-date{font-size:10px;letter-spacing:4px;color:#C9A86A;font-weight:700}
+.ornament{color:#C9A86A;font-size:15px;letter-spacing:8px;margin:14px 0 2px}
 .foil{background:linear-gradient(100deg,#fff 20%,#F5E6B8 40%,#C9A86A 50%,#F5E6B8 60%,#fff 80%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foilShine 5s linear infinite}
 .anim{animation:fadeSlow 1.4s cubic-bezier(.22,1,.36,1) both}
 .cover-btn{background:linear-gradient(180deg,#F5E6B8,#C9A86A);color:#3A2C10;border:2px solid #fff;border-radius:100px;padding:14px 32px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:12px;box-shadow:0 10px 30px rgba(201,168,106,.4)}
 .cover-btn:active{transform:scale(.94)}
-.opening-full{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:40px 0;z-index:2;background:radial-gradient(circle at 50% 30%,rgba(201,168,106,.20),transparent 55%),linear-gradient(180deg,#17130C,#050505)}
+.opening-full{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:40px 0;z-index:2}
 .opening-frame{position:absolute;inset:14px;border:1px solid rgba(201,168,106,.7);z-index:2;pointer-events:none;opacity:0}
 body.opened .opening-frame{animation:fadeSlow 1.4s ease .6s forwards}
 .opening-frame:before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,168,106,.35)}
@@ -58,7 +67,7 @@ body.opened .seq5{animation:fadeSlow 1.4s ease 1.6s forwards}
 .cd div{background:#C9A86A;border-radius:12px;padding:9px 0}
 .cd b{font-size:22px;display:block;color:#000;line-height:1}
 .cd span{font-size:9px;letter-spacing:1px;color:#000;font-weight:700}
-.section{margin:16px;border:1px solid rgba(201,168,106,.7);border-radius:20px;padding:18px;background:rgba(18,16,12,.94);text-align:left;position:relative;z-index:2}
+.section{margin:16px;border:1px solid rgba(201,168,106,.7);border-radius:20px;padding:18px;background:linear-gradient(180deg,rgba(30,25,16,.96),rgba(14,12,9,.96));text-align:left;position:relative;z-index:2;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .section h3{font-family:'Cormorant Garamond',serif;font-size:26px;margin-bottom:10px;color:#fff}
 .pill{display:inline-block;border:1px solid #C9A86A;border-radius:100px;padding:5px 12px;font-size:12px;font-weight:700;margin:2px;color:#C9A86A}
 input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;padding:12px;margin-bottom:10px;font-family:inherit;background:#111;color:#fff;font-size:16px}
@@ -66,11 +75,12 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 .sec-sub{font-size:11px;letter-spacing:2px;color:#C9A86A;font-weight:700;margin-bottom:10px}
 .btn{display:inline-block;background:#C9A86A;color:#000;padding:12px 22px;border-radius:100px;text-decoration:none;font-weight:700;margin-top:10px;border:none;cursor:pointer;font-family:inherit}
 .couple-stack{padding:0 16px;position:relative;z-index:2}
-.couple-box{border-radius:26px;padding:24px 18px 26px;text-align:center;position:relative;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.45);margin-bottom:18px;background:linear-gradient(180deg,#1c1913,#0A0A0A);color:#fff;border:1px solid rgba(201,168,106,.8)}
+.couple-box{border-radius:26px;padding:24px 18px 26px;text-align:center;position:relative;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.45);margin-bottom:18px;background:linear-gradient(180deg,#211B11,#0A0A0A);color:#fff;border:1px solid rgba(201,168,106,.8)}
 .couple-box:before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,168,106,.55);border-radius:20px;pointer-events:none}
-.couple-arch{width:150px;height:200px;margin:0 auto;position:relative;z-index:2;border:1px solid #C9A86A;border-radius:100px 100px 16px 16px;padding:6px;background:#000}
-.couple-mono{width:100%;height:100%;border:1px solid rgba(201,168,106,.5);border-radius:95px 95px 10px 10px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(201,168,106,.22),transparent 65%)}
-.couple-mono span{font-family:'Great Vibes',cursive;font-size:88px;line-height:1}
+.couple-arch{width:132px;height:168px;margin:0 auto;position:relative;z-index:2;border:1px solid #C9A86A;border-radius:90px 90px 16px 16px;padding:6px;background:#000}
+.couple-mono{width:100%;height:100%;border:1px solid rgba(201,168,106,.5);border-radius:84px 84px 10px 10px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle at 50% 42%,rgba(201,168,106,.26),transparent 68%),radial-gradient(rgba(201,168,106,.15) 1px,transparent 1.5px);background-size:100% 100%,16px 16px}
+.couple-mono:before{content:"";position:absolute;width:86px;height:86px;border-radius:100px;border:1px dashed rgba(201,168,106,.75);animation:sealSpin 26s linear infinite}
+.couple-mono span{font-family:'Great Vibes',cursive;font-size:72px;line-height:1;position:relative;z-index:1}
 .couple-box .small{font-size:11px;letter-spacing:3px;font-weight:700;color:#C9A86A;margin-top:16px;position:relative;z-index:2}
 .couple-name{font-family:'Great Vibes',cursive;font-size:52px;line-height:1;margin:8px 0 2px;position:relative;z-index:2}
 .couple-full{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#E8D5A3;position:relative;z-index:2}
@@ -86,7 +96,7 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 .t-item b{font-family:'Cormorant Garamond',serif;font-size:19px;color:#F5E6B8}
 .t-item p{font-size:13px;line-height:1.6;color:#ccc;margin-top:4px}
 .event-arch-wrap{padding:6px 16px 10px;position:relative;z-index:2}
-.event-arch{background:linear-gradient(180deg,#1A1A1A,#000);border:1.5px solid #C9A86A;border-radius:150px 150px 24px 24px;padding:10px 10px 22px;position:relative;overflow:hidden;margin-bottom:20px}
+.event-arch{background:linear-gradient(180deg,#1E1910,#000);border:1.5px solid #C9A86A;border-radius:150px 150px 24px 24px;padding:10px 10px 22px;position:relative;overflow:hidden;margin-bottom:20px}
 .event-arch:before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,168,106,.6);border-radius:143px 143px 18px 18px;pointer-events:none}
 .event-arch.reverse{border-radius:24px 24px 150px 150px;padding:22px 10px 10px}
 .event-arch.reverse:before{border-radius:18px 18px 143px 143px}
@@ -142,18 +152,26 @@ body.opened .music{display:block}
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop preload="none" src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
 
-<div id="cover">
+<div id="cover" class="pattern">
 <div class="cover-frame"></div>
 <div class="cover-content">
-<div class="monogram-arch anim">
+<div class="arch-stage anim">
+<div class="arch-echo2"></div>
+<div class="arch-echo"></div>
+<div class="monogram-arch">
 <div class="monogram-inner">
-<div class="mono-letter foil">N</div>
-<div class="mono-and">&</div>
-<div class="mono-letter foil">F</div>
+<div class="mono-logo">
+<span class="mono-n foil">N</span>
+<span class="mono-and">&</span>
+<span class="mono-f foil">F</span>
+</div>
+<div class="mono-line"></div>
 <div class="mono-date">20 • 06 • 2027</div>
 </div>
 </div>
-<p class="anim" style="font-size:11px;letter-spacing:5px;color:#F5E6B8;font-weight:700;margin-top:20px;animation-delay:.3s">— THE WEDDING OF —</p>
+</div>
+<div class="ornament anim" style="animation-delay:.25s">✦ ❦ ✦</div>
+<p class="anim" style="font-size:11px;letter-spacing:5px;color:#F5E6B8;font-weight:700;margin-top:6px;animation-delay:.3s">— THE WEDDING OF —</p>
 <div class="anim" style="animation-delay:.6s">
 <div class="foil" style="font-family:'Great Vibes',cursive;font-size:60px;line-height:.95;margin-top:4px">Nadia</div>
 <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#F5E6B8;line-height:1">&</div>
@@ -172,11 +190,12 @@ body.opened .music{display:block}
 </div>
 </div>
 
-<div class="opening-full">
+<div class="opening-full pattern">
 <div class="opening-frame"></div>
 <div class="opening-content">
 <div class="seal seq seq1"><div class="seal-ring"></div><div class="seal-core">N • F</div></div>
-<p class="small seq seq1" style="margin-top:18px">— THE WEDDING OF —</p>
+<div class="ornament seq seq1">✦ ❦ ✦</div>
+<p class="small seq seq1">— THE WEDDING OF —</p>
 <h2 class="seq seq2"><span class="foil" style="font-family:'Great Vibes',cursive;font-size:62px;font-style:normal;display:inline">Nadia</span><span>&</span><span class="foil" style="font-family:'Great Vibes',cursive;font-size:62px;font-style:normal;display:inline">Farel</span></h2>
 <div class="save-date-box seq seq4">
 <p class="save-title">✦ SAVE THE DATE ✦</p>
@@ -192,10 +211,11 @@ body.opened .music{display:block}
 </div>
 </div>
 
-<div class="bg-wrap" style="padding:8px 0">
+<div class="bg-wrap pattern" style="padding:8px 0">
 <div class="section a-left" style="text-align:center;padding:26px 18px 22px">
 <div class="seal" style="width:64px;height:64px"><div class="seal-ring"></div><div class="seal-core" style="font-size:16px">N • F</div></div>
-<h3 style="margin-top:18px">Our Vows</h3>
+<div class="ornament">✦ ❦ ✦</div>
+<h3 style="margin-top:6px">Our Vows</h3>
 <p style="line-height:1.8;color:#eee;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px">"Dan Kami jadikan kamu berpasang-pasangan."</p>
 <b style="display:block;margin-top:12px;color:#C9A86A;letter-spacing:2px;font-size:12px">Q.S. AN-NABA : 8</b>
 <div style="width:40px;height:1px;background:#C9A86A;margin:16px auto"></div>
@@ -205,7 +225,7 @@ body.opened .music{display:block}
 </div>
 </div>
 
-<div class="bg-wrap" style="padding:8px 0 16px">
+<div class="bg-wrap pattern" style="padding:8px 0 16px">
 <div style="text-align:center"><div class="sec-title a-down">Mempelai</div><p class="sec-sub a-fade">— DUA HATI, SATU TUJUAN —</p></div>
 <div class="couple-stack">
 <div class="couple-box a-up">
@@ -228,7 +248,7 @@ body.opened .music{display:block}
 </div>
 </div>
 
-<div class="bg-wrap" style="padding:8px 0">
+<div class="bg-wrap pattern" style="padding:8px 0">
 <div class="section"><h3 class="a-up">Our Love Story</h3>
 <div class="timeline">
 <div class="t-item a-up"><b>2022 • First Meet</b><p>Dipertemukan di acara kantor. Satu pertemuan sederhana yang ternyata jadi awal segalanya.</p></div>
@@ -239,7 +259,7 @@ body.opened .music{display:block}
 </div>
 </div>
 
-<div class="bg-wrap" style="padding:12px 0 8px">
+<div class="bg-wrap pattern" style="padding:12px 0 8px">
 <div style="text-align:center;padding:10px 0 6px">
 <div class="sec-title a-down" style="margin:6px 0 2px">Save The Date</div>
 <p class="sec-sub a-fade">— MINGGU, 20 JUNI 2027 —</p>
@@ -271,11 +291,11 @@ body.opened .music{display:block}
 </div>
 </div>
 
-<div class="bg-wrap" style="padding:8px 0">
+<div class="bg-wrap pattern" style="padding:8px 0">
 <div class="section a-zoom" style="text-align:center"><h3 style="text-align:center">Wedding Gift</h3><p style="text-align:center;font-size:14px;line-height:1.6;color:#ddd">Kehadiran Anda sudah jadi hadiah terindah bagi kami.<br>Namun bila berkenan memberi tanda kasih, kami sediakan di sini.</p><button class="btn" onclick="openGift()">🎁 Buka Wedding Gift</button></div>
 </div>
 
-<div class="bg-wrap" style="padding:8px 0">
+<div class="bg-wrap pattern" style="padding:8px 0">
 <div style="text-align:center"><div class="sec-title a-right">RSVP</div><p class="sec-sub a-fade">— KONFIRMASI KEHADIRAN —</p></div>
 <div class="section a-right" style="background:linear-gradient(180deg,#D8BC7E,#C9A86A);color:#000">
 <h3 style="text-align:center;color:#000">Berikan Ucapan & Doa Restu</h3>
@@ -297,7 +317,7 @@ body.opened .music{display:block}
 </div>
 </div>
 
-<div class="bg-wrap" style="padding:8px 0">
+<div class="bg-wrap pattern" style="padding:8px 0">
 <div style="text-align:center"><div class="sec-title a-fade">Wishes</div><p class="sec-sub a-fade">— DOA DARI MEREKA —</p></div>
 <div class="section a-up"><h3><span id="wishCount">0</span> Ucapan Masuk</h3><div id="wishList"><p style="font-size:13px;color:#999">Memuat ucapan...</p></div></div>
 </div>
@@ -312,10 +332,11 @@ body.opened .music{display:block}
 </div>
 </div>
 
-<div class="bg-wrap">
+<div class="bg-wrap pattern">
 <div class="luxury-footer a-fade">
 <div class="seal" style="width:56px;height:56px"><div class="seal-ring"></div><div class="seal-core" style="font-size:15px">N • F</div></div>
-<div class="footer-names" style="margin-top:14px">Nadia & Farel</div>
+<div class="ornament">✦ ❦ ✦</div>
+<div class="footer-names">Nadia & Farel</div>
 <div class="footer-date">20 JUNI 2027 • JAKARTA</div>
 <div class="footer-line"></div>
 <div class="footer-copy">Merupakan suatu kehormatan dan kebahagiaan<br>bagi kami apabila Bapak/Ibu/Saudara/i<br>berkenan hadir dan memberikan doa restu.</div>
