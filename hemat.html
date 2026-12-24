@@ -44,7 +44,9 @@ body.locked{overflow:hidden}
 .anim{animation:fadeSlow 1.4s cubic-bezier(.22,1,.36,1) both}
 .cover-btn{background:linear-gradient(180deg,#F5E6B8,#C9A86A);color:#3A2C10;border:2px solid #fff;border-radius:100px;padding:14px 32px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:12px;box-shadow:0 10px 30px rgba(201,168,106,.45)}
 .cover-btn:active{transform:scale(.94)}
-.opening-full{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:40px 0;z-index:2}
+.opening-full{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:40px 0;z-index:2;background:#000}
+.opening-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:blur(3px) brightness(.45);transform:scale(1.08)}
+.opening-shade{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,transparent 0%,rgba(0,0,0,.55) 72%,#000 100%);z-index:1}
 .opening-frame{position:absolute;inset:12px;border:1.5px solid rgba(201,168,106,.75);z-index:2;pointer-events:none;opacity:0}
 body.opened .opening-frame{animation:fadeSlow 1.4s ease .6s forwards}
 .opening-frame:before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,168,106,.35)}
@@ -77,10 +79,10 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 .couple-stack{padding:0 16px;position:relative;z-index:2}
 .couple-box{border-radius:26px;padding:26px 18px 28px;text-align:center;position:relative;overflow:hidden;box-shadow:0 20px 45px rgba(0,0,0,.55);margin-bottom:18px;background:linear-gradient(180deg,#FBF6EA,#F1E6CC);color:#3A2C10;border:1.5px solid #C9A86A}
 .couple-box:before{content:"";position:absolute;inset:8px;border:1px solid rgba(138,109,53,.55);border-radius:20px;pointer-events:none}
-.couple-arch{width:132px;height:168px;margin:0 auto;position:relative;z-index:2;border:1.5px solid #8A6D35;border-radius:90px 90px 16px 16px;padding:6px;background:#FFFDF6}
-.couple-mono{width:100%;height:100%;border:1px solid rgba(138,109,53,.5);border-radius:84px 84px 10px 10px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle at 50% 42%,rgba(201,168,106,.35),transparent 68%)}
-.couple-mono:before{content:"";position:absolute;width:86px;height:86px;border-radius:100px;border:1px dashed rgba(138,109,53,.8);animation:sealSpin 26s linear infinite}
-.couple-mono span{font-family:'Great Vibes',cursive;font-size:72px;line-height:1;position:relative;z-index:1;color:#8A6D35}
+.couple-arch{width:150px;height:196px;margin:0 auto;position:relative;z-index:2;border:1.5px solid #8A6D35;border-radius:100px 100px 16px 16px;padding:6px;background:#FFFDF6}
+.couple-photo{width:100%;height:100%;object-fit:cover;display:block;border-radius:94px 94px 10px 10px}
+.couple-photo.bride{object-position:28% 20%}
+.couple-photo.groom{object-position:74% 20%}
 .couple-box .small{font-size:11px;letter-spacing:3px;font-weight:700;color:#8A6D35;margin-top:16px;position:relative;z-index:2}
 .couple-name{font-family:'Great Vibes',cursive;font-size:54px;line-height:1;margin:8px 0 2px;position:relative;z-index:2;color:#3A2C10}
 .couple-full{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#6B5320;position:relative;z-index:2}
@@ -197,7 +199,9 @@ body.opened .music{display:block}
 </div>
 </div>
 
-<div class="opening-full pattern">
+<div class="opening-full">
+<img class="opening-bg" src="ilustrasi.jpg" alt="">
+<div class="opening-shade"></div>
 <div class="opening-frame"></div>
 <svg class="corner tl"><use href="#cornerOrn"/></svg>
 <svg class="corner tr"><use href="#cornerOrn"/></svg>
@@ -240,7 +244,7 @@ body.opened .music{display:block}
 <div style="text-align:center"><div class="sec-title a-down">Mempelai</div><p class="sec-sub a-fade">— DUA HATI, SATU TUJUAN —</p></div>
 <div class="couple-stack">
 <div class="couple-box a-up">
-<div class="couple-arch"><div class="couple-mono"><span>N</span></div></div>
+<div class="couple-arch"><img class="couple-photo bride" src="ilustrasi.jpg" alt="Mempelai wanita"></div>
 <p class="small">THE BRIDE</p>
 <div class="couple-name">Nadia</div>
 <div class="couple-full">Nadia Putri, S.E.</div>
@@ -250,7 +254,7 @@ body.opened .music{display:block}
 </div>
 <div class="couple-divider a-zoom"><span class="couple-and">&</span></div>
 <div class="couple-box a-up">
-<div class="couple-arch"><div class="couple-mono"><span>F</span></div></div>
+<div class="couple-arch"><img class="couple-photo groom" src="ilustrasi.jpg" alt="Mempelai pria"></div>
 <p class="small">THE GROOM</p>
 <div class="couple-name">Farel</div>
 <div class="couple-full">Farel Akbar, S.T.</div>
