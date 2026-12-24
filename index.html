@@ -372,26 +372,186 @@ body.opened .music{display:block}
 const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbzgduNICFs_zMuH61Q0NpWl3uj9kvb29V99O5MBuTsq3B3_OFRAaXp9I0RcBA6DTFkz/exec';
 const SLUG='demo-lx01';
 let playing=false,obs,hadirN=0,tidakN=0;
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-function startObserver(){if(obs)obs.disconnect();obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.a-fade,.a-up,.a-down,.a-left,.a-right,.a-zoom').forEach(e=>{if(!e.classList.contains('show'))obs.observe(e)})}
-function bukaUndangan(){const c=document.getElementById('cover');c.classList.add('opening');setTimeout(()=>{c.classList.add('hide');document.body.classList.remove('locked');document.body.classList.add('opened');window.scrollTo(0,0);const a=document.getElementById('lagu');a.play().then(()=>{playing=true;document.getElementById('musicBtn').innerText='⏸️'}).catch(()=>{});setTimeout(startObserver,250)},650)}
-function openGift(){document.getElementById('giftModal').classList.add('open')}
-function closeGift(){document.getElementById('giftModal').classList.remove('open')}
-function copyGift(t,btn){const done=()=>{const o=btn.innerText;btn.innerText='✓ Tersalin';setTimeout(()=>btn.innerText=o,1800)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>fallbackCopy(t,done))}else{fallbackCopy(t,done)}}
-function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
-function statusOf(hadir){const h=String(hadir||'').toLowerCase();if(h.indexOf('tidak')>-1)return'tidak';if(h.indexOf('insya')>-1||h.indexOf('ragu')>-1)return'ragu';return'hadir'}
-function labelOf(hadir){const s=statusOf(hadir);if(s==='tidak')return['Tidak Hadir','badge-tidak'];if(s==='ragu')return['InsyaAllah','badge-ragu'];return['Hadir','badge-hadir']}
-function wishHTML(n,pesan,hadir,waktu){const l=labelOf(hadir);const t=waktu?'<small> • '+esc(waktu)+'</small>':'';return '<div class="wish"><b>'+esc(n)+'</b><span class="badge '+l[1]+'">'+l[0]+'</span>'+t+'<p>'+esc(pesan)+'</p></div>'}
-function renderCounts(){document.getElementById('hadirCount').innerText=hadirN;document.getElementById('tidakCount').innerText=tidakN}
-async function loadWishes(){const list=document.getElementById('wishList');try{const r=await fetch(RSVP_ENDPOINT+'?slug='+encodeURIComponent(SLUG));const data=await r.json();let arr=Array.isArray(data)?data:[STRIPPED] style="font-size:13px;color:#999">Belum ada ucapan. Jadilah yang pertama memberi doa.</p>';document.getElementById('wishCount').innerText=0;renderCounts();return}hadirN=0;tidakN=0;list.innerHTML=arr.slice().reverse().map(w=>{const s=statusOf(w.hadir);const j=parseInt(w.jumlah)||1;if(s==='tidak')tidakN+=j;else if(s==='hadir')hadirN+=j;return wishHTML(w.nama||'Tamu',w.pesan||'',w.hadir,w.Waktu||w.waktu||'')}).join('');document.getElementById('wishCount').innerText=arr.length;renderCounts()}catch(e){list.innerHTML='<p style="font-size:13px;color:#999">Ucapan belum bisa dimuat. Tulis doa Anda di atas ya.</p>'}}
-async function kirimRSVP(){const n=document.getElementById('nama').value.trim()||'Tamu';const pesan=document.getElementById('pesan').value.trim();const hadir=document.getElementById('hadir').value;const jumlah=parseInt(document.getElementById('jumlah').value)||1;const st=document.getElementById('rsvpStatus');const btn=document.getElementById('kirimBtn');if(!pesan){st.innerText='Isi ucapannya dulu ya.';return}btn.disabled=true;btn.innerText='Mengirim...';st.innerText='';try{await fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({slug:SLUG,nama:n,hadir:hadir,jumlah:jumlah,pesan:pesan})});const list=document.getElementById('wishList');if(list.querySelector('p'))list.innerHTML='';list.insertAdjacentHTML('afterbegin',wishHTML(n,pesan,hadir,''));const c=document.getElementById('wishCount');c.innerText=parseInt(c.innerText||'0')+1;const s=statusOf(hadir);if(s==='tidak')tidakN+=jumlah;else if(s==='hadir')hadirN+=jumlah;renderCounts();st.innerText='Terima kasih '+n+', ucapan Anda sudah terkirim.';document.getElementById('pesan').value='';setTimeout(loadWishes,3000)}catch(e){st.innerText='Gagal terkirim, coba lagi ya.'}btn.disabled=false;btn.innerText='Kirim'}
-const p=new URLSearchParams(location.search);if(p.get('to')){document.getElementById('toNameCover').innerText=p.get('to');document.getElementById('nama').value=p.get('to')}
-document.querySelectorAll('#gallery img').forEach(img=>{img.addEventListener('click',()=>{document.getElementById('lightboxImg').src=img.src;document.getElementById('lightbox').classList.add('open')})});
-window.addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;document.getElementById('goldThreadBar').style.width=(max>0?(h.scrollTop/max*100):0)+'%'},{passive:true});
+function esc(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function startObserver(){
+  if(obs){obs.disconnect();}
+  obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target);}
+    });
+  },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.a-fade,.a-up,.a-down,.a-left,.a-right,.a-zoom').forEach(function(e){
+    if(!e.classList.contains('show')){obs.observe(e);}
+  });
+}
+function bukaUndangan(){
+  const c=document.getElementById('cover');
+  c.classList.add('opening');
+  setTimeout(function(){
+    c.classList.add('hide');
+    document.body.classList.remove('locked');
+    document.body.classList.add('opened');
+    window.scrollTo(0,0);
+    const a=document.getElementById('lagu');
+    a.play().then(function(){
+      playing=true;
+      document.getElementById('musicBtn').innerText='⏸️';
+    }).catch(function(){});
+    setTimeout(startObserver,250);
+  },650);
+}
+function openGift(){document.getElementById('giftModal').classList.add('open');}
+function closeGift(){document.getElementById('giftModal').classList.remove('open');}
+function copyGift(t,btn){
+  const done=function(){
+    const o=btn.innerText;
+    btn.innerText='✓ Tersalin';
+    setTimeout(function(){btn.innerText=o;},1800);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done).catch(function(){fallbackCopy(t,done);});
+  }else{
+    fallbackCopy(t,done);
+  }
+}
+function fallbackCopy(t,done){
+  const ta=document.createElement('textarea');
+  ta.value=t;
+  ta.style.position='fixed';
+  ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{document.execCommand('copy');done();}catch(e){}
+  document.body.removeChild(ta);
+}
+function statusOf(hadir){
+  const h=String(hadir||'').toLowerCase();
+  if(h.indexOf('tidak')>-1){return 'tidak';}
+  if(h.indexOf('insya')>-1 || h.indexOf('ragu')>-1){return 'ragu';}
+  return 'hadir';
+}
+function labelOf(hadir){
+  const s=statusOf(hadir);
+  if(s==='tidak'){return ['Tidak Hadir','badge-tidak'];}
+  if(s==='ragu'){return ['InsyaAllah','badge-ragu'];}
+  return ['Hadir','badge-hadir'];
+}
+function wishHTML(n,pesan,hadir,waktu){
+  const l=labelOf(hadir);
+  const t=waktu ? '<small> • '+esc(waktu)+'</small>' : '';
+  return '<div class="wish"><b>'+esc(n)+'</b><span class="badge '+l[1]+'">'+l[0]+'</span>'+t+'<p>'+esc(pesan)+'</p></div>';
+}
+function renderCounts(){
+  document.getElementById('hadirCount').innerText=hadirN;
+  document.getElementById('tidakCount').innerText=tidakN;
+}
+async function loadWishes(){
+  const list=document.getElementById('wishList');
+  try{
+    const r=await fetch(RSVP_ENDPOINT+'?slug='+encodeURIComponent(SLUG));
+    const data=await r.json();
+    let arr=[];
+    if(Array.isArray(data)){arr=data;}
+    else if(data && Array.isArray(data.data)){arr=data.data;}
+    else if(data && Array.isArray(data.result)){arr=data.result;}
+    arr=arr.filter(function(w){return !w.slug || w.slug===SLUG;});
+    if(!arr.length){
+      list.innerHTML='<p style="font-size:13px;color:#999">Belum ada ucapan. Jadilah yang pertama memberi doa.</p>';
+      document.getElementById('wishCount').innerText=0;
+      hadirN=0;tidakN=0;renderCounts();
+      return;
+    }
+    hadirN=0;tidakN=0;
+    list.innerHTML=arr.slice().reverse().map(function(w){
+      const s=statusOf(w.hadir);
+      const j=parseInt(w.jumlah)||1;
+      if(s==='tidak'){tidakN+=j;}
+      else if(s==='hadir'){hadirN+=j;}
+      return wishHTML(w.nama||'Tamu',w.pesan||'',w.hadir,w.Waktu||w.waktu||'');
+    }).join('');
+    document.getElementById('wishCount').innerText=arr.length;
+    renderCounts();
+  }catch(e){
+    list.innerHTML='<p style="font-size:13px;color:#999">Ucapan belum bisa dimuat. Tulis doa Anda di atas ya.</p>';
+  }
+}
+async function kirimRSVP(){
+  const n=document.getElementById('nama').value.trim()||'Tamu';
+  const pesan=document.getElementById('pesan').value.trim();
+  const hadir=document.getElementById('hadir').value;
+  const jumlah=parseInt(document.getElementById('jumlah').value)||1;
+  const st=document.getElementById('rsvpStatus');
+  const btn=document.getElementById('kirimBtn');
+  if(!pesan){st.innerText='Isi ucapannya dulu ya.';return;}
+  btn.disabled=true;
+  btn.innerText='Mengirim...';
+  st.innerText='';
+  try{
+    await fetch(RSVP_ENDPOINT,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({slug:SLUG,nama:n,hadir:hadir,jumlah:jumlah,pesan:pesan})
+    });
+    const list=document.getElementById('wishList');
+    if(list.querySelector('p')){list.innerHTML='';}
+    list.insertAdjacentHTML('afterbegin',wishHTML(n,pesan,hadir,''));
+    const c=document.getElementById('wishCount');
+    c.innerText=parseInt(c.innerText||'0')+1;
+    const s=statusOf(hadir);
+    if(s==='tidak'){tidakN+=jumlah;}
+    else if(s==='hadir'){hadirN+=jumlah;}
+    renderCounts();
+    st.innerText='Terima kasih '+n+', ucapan Anda sudah terkirim.';
+    document.getElementById('pesan').value='';
+    setTimeout(loadWishes,3000);
+  }catch(e){
+    st.innerText='Gagal terkirim, coba lagi ya.';
+  }
+  btn.disabled=false;
+  btn.innerText='Kirim';
+}
+const p=new URLSearchParams(location.search);
+if(p.get('to')){
+  document.getElementById('toNameCover').innerText=p.get('to');
+  document.getElementById('nama').value=p.get('to');
+}
+document.querySelectorAll('#gallery img').forEach(function(img){
+  img.addEventListener('click',function(){
+    document.getElementById('lightboxImg').src=img.src;
+    document.getElementById('lightbox').classList.add('open');
+  });
+});
+window.addEventListener('scroll',function(){
+  const h=document.documentElement;
+  const max=h.scrollHeight-h.clientHeight;
+  document.getElementById('goldThreadBar').style.width=(max>0 ? (h.scrollTop/max*100) : 0)+'%';
+},{passive:true});
 const target=new Date('2027-06-20T09:00:00+07:00').getTime();
-function tick(){let d=Math.max(0,target-Date.now());document.getElementById('d').innerText=String(Math.floor(d/86400000)).padStart(2,'0');document.getElementById('h').innerText=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('m').innerText=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('s').innerText=String(Math.floor(d%60000/1000)).padStart(2,'0')}
-setInterval(tick,1000);tick();loadWishes();
-function toggleMusic(){const a=document.getElementById('lagu');if(!playing){a.play();document.getElementById('musicBtn').innerText='⏸️';playing=true}else{a.pause();document.getElementById('musicBtn').innerText='🎵';playing=false}}
+function tick(){
+  let d=Math.max(0,target-Date.now());
+  document.getElementById('d').innerText=String(Math.floor(d/86400000)).padStart(2,'0');
+  document.getElementById('h').innerText=String(Math.floor(d%86400000/3600000)).padStart(2,'0');
+  document.getElementById('m').innerText=String(Math.floor(d%3600000/60000)).padStart(2,'0');
+  document.getElementById('s').innerText=String(Math.floor(d%60000/1000)).padStart(2,'0');
+}
+setInterval(tick,1000);
+tick();
+loadWishes();
+function toggleMusic(){
+  const a=document.getElementById('lagu');
+  if(!playing){
+    a.play();
+    document.getElementById('musicBtn').innerText='⏸️';
+    playing=true;
+  }else{
+    a.pause();
+    document.getElementById('musicBtn').innerText='🎵';
+    playing=false;
+  }
+}
 </script>
 </body>
 </html>
