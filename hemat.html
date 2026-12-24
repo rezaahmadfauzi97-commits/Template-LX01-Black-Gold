@@ -21,8 +21,9 @@ body.locked{overflow:hidden}
 @keyframes fadeSlow{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes sealSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes foilShine{0%{background-position:-200% center}100%{background-position:200% center}}
-@keyframes glowPulse{0%,100%{box-shadow:0 0 45px rgba(201,168,106,.25)}50%{box-shadow:0 0 85px rgba(201,168,106,.5)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 45px rgba(201,168,106,.28)}50%{box-shadow:0 0 85px rgba(201,168,106,.52)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
 #cover{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:26px 18px;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity 1s ease}
 #cover.hide{transform:translateX(-50%) scale(1.18);opacity:0;pointer-events:none}
 .cover-frame{position:absolute;inset:12px;border:1.5px solid rgba(201,168,106,.85);z-index:2;pointer-events:none}
@@ -37,18 +38,15 @@ body.locked{overflow:hidden}
 .seal-ring{position:absolute;inset:0;border-radius:100px;border:1px dashed rgba(201,168,106,.9);animation:sealSpin 24s linear infinite}
 .seal-core{position:absolute;inset:7px;border-radius:100px;background:radial-gradient(circle at 35% 30%,#F5E6B8,#C9A86A 55%,#8a6d35);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:1px;color:#1a1405;box-shadow:0 8px 24px rgba(201,168,106,.45);transition:transform .7s ease,opacity .7s ease}
 #cover.opening .seal-core{transform:scale(1.5);opacity:0}
-.arch-stage{position:relative;width:260px;margin:0 auto}
-.arch-echo{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:238px;height:292px;border:1px solid rgba(201,168,106,.30);border-radius:145px 145px 20px 20px}
-.arch-echo2{position:absolute;left:50%;top:32px;transform:translateX(-50%);width:270px;height:306px;border:1px solid rgba(201,168,106,.15);border-radius:165px 165px 22px 22px}
-.crown{position:absolute;left:50%;top:-26px;transform:translateX(-50%);z-index:4;color:#C9A86A;font-size:30px;text-shadow:0 0 18px rgba(201,168,106,.8)}
-.monogram-arch{position:relative;width:205px;height:260px;margin:0 auto;border:1.5px solid #C9A86A;border-radius:128px 128px 18px 18px;padding:8px;background:linear-gradient(180deg,rgba(44,35,18,.95),rgba(8,7,5,.97));animation:glowPulse 4s ease-in-out infinite,floaty 6s ease-in-out infinite}
-.monogram-inner{width:100%;height:100%;border:1px solid rgba(201,168,106,.6);border-radius:120px 120px 12px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,rgba(201,168,106,.28),transparent 65%),repeating-conic-gradient(from 0deg at 50% 42%,rgba(201,168,106,.07) 0deg 6deg,transparent 6deg 12deg)}
-.mono-logo{position:relative;width:156px;height:108px}
-.mono-n{position:absolute;left:6px;top:0;font-family:'Great Vibes',cursive;font-size:100px;line-height:1}
-.mono-f{position:absolute;right:2px;top:15px;font-family:'Great Vibes',cursive;font-size:100px;line-height:1;opacity:.92}
-.mono-and{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;color:#F5E6B8;z-index:2;text-shadow:0 2px 10px rgba(0,0,0,.9)}
-.mono-line{width:60px;height:1px;background:linear-gradient(90deg,transparent,#C9A86A,transparent);margin:10px auto}
-.mono-date{font-size:10px;letter-spacing:4px;color:#C9A86A;font-weight:700}
+.arch-stage{position:relative;width:264px;margin:0 auto}
+.arch-echo{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:242px;height:308px;border:1px solid rgba(201,168,106,.30);border-radius:150px 150px 20px 20px}
+.arch-echo2{position:absolute;left:50%;top:32px;transform:translateX(-50%);width:274px;height:322px;border:1px solid rgba(201,168,106,.15);border-radius:170px 170px 22px 22px}
+.crown{position:absolute;left:50%;top:-28px;transform:translateX(-50%);z-index:4;color:#C9A86A;font-size:30px;text-shadow:0 0 18px rgba(201,168,106,.8)}
+.illus-arch{position:relative;width:212px;height:278px;margin:0 auto;border:1.5px solid #C9A86A;border-radius:132px 132px 18px 18px;padding:7px;background:linear-gradient(180deg,rgba(44,35,18,.95),rgba(8,7,5,.97));animation:glowPulse 4s ease-in-out infinite,floaty 6s ease-in-out infinite}
+.illus-frame{width:100%;height:100%;border:1px solid rgba(201,168,106,.6);border-radius:125px 125px 12px 12px;overflow:hidden;position:relative}
+.illus-frame img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;animation:kenburns 14s ease-in-out infinite alternate}
+.illus-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.55));pointer-events:none}
+.illus-date{position:absolute;left:0;right:0;bottom:12px;z-index:2;font-size:10px;letter-spacing:4px;color:#F5E6B8;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.9)}
 .ornament{color:#C9A86A;font-size:15px;letter-spacing:8px;margin:14px 0 2px}
 .flourish{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 4px;color:#C9A86A}
 .flourish:before,.flourish:after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,#C9A86A)}
@@ -84,6 +82,9 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 .sec-title{font-family:'Cormorant Garamond',serif;font-size:34px;margin:26px 0 4px;color:#fff}
 .sec-sub{font-size:11px;letter-spacing:2px;color:#C9A86A;font-weight:700;margin-bottom:10px}
 .btn{display:inline-block;background:#C9A86A;color:#3A2C10;padding:12px 22px;border-radius:100px;text-decoration:none;font-weight:700;margin-top:10px;border:none;cursor:pointer;font-family:inherit}
+.vows-arch{width:200px;height:262px;margin:0 auto;border:1.5px solid #C9A86A;border-radius:124px 124px 16px 16px;padding:6px;background:#000}
+.vows-frame{width:100%;height:100%;border:1px solid rgba(201,168,106,.6);border-radius:118px 118px 11px 11px;overflow:hidden}
+.vows-frame img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
 .couple-stack{padding:0 16px;position:relative;z-index:2}
 .couple-box{border-radius:26px;padding:26px 18px 28px;text-align:center;position:relative;overflow:hidden;box-shadow:0 20px 45px rgba(0,0,0,.55);margin-bottom:18px;background:linear-gradient(180deg,#FBF6EA,#F1E6CC);color:#3A2C10;border:1.5px solid #C9A86A}
 .couple-box:before{content:"";position:absolute;inset:8px;border:1px solid rgba(138,109,53,.55);border-radius:20px;pointer-events:none}
@@ -189,15 +190,10 @@ body.opened .music{display:block}
 <div class="arch-echo2"></div>
 <div class="arch-echo"></div>
 <div class="crown">♛</div>
-<div class="monogram-arch">
-<div class="monogram-inner">
-<div class="mono-logo">
-<span class="mono-n foil">N</span>
-<span class="mono-and">&</span>
-<span class="mono-f foil">F</span>
-</div>
-<div class="mono-line"></div>
-<div class="mono-date">20 • 06 • 2027</div>
+<div class="illus-arch">
+<div class="illus-frame">
+<img src="ilustrasi.jpg" alt="Ilustrasi pasangan">
+<div class="illus-date">20 • 06 • 2027</div>
 </div>
 </div>
 </div>
@@ -248,7 +244,7 @@ body.opened .music{display:block}
 
 <div class="bg-wrap pattern" style="padding:8px 0">
 <div class="section a-left" style="text-align:center;padding:26px 18px 22px">
-<div class="seal" style="width:64px;height:64px"><div class="seal-ring"></div><div class="seal-core" style="font-size:16px">N • F</div></div>
+<div class="vows-arch a-zoom"><div class="vows-frame"><img src="ilustrasi.jpg" alt="Ilustrasi pasangan"></div></div>
 <div class="flourish"><span>❦</span></div>
 <h3 style="margin-top:2px">Our Vows</h3>
 <p style="line-height:1.8;color:#eee;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px">"Dan Kami jadikan kamu berpasang-pasangan."</p>
@@ -448,7 +444,7 @@ async function loadWishes(){
     if(Array.isArray(data)){arr=data;}
     else if(data && Array.isArray(data.data)){arr=data.data;}
     else if(data && Array.isArray(data.result)){arr=data.result;}
-    arr=arr.filter(function(w){return !w.slug || w.slug===SLUG;});
+    arr=arr.filter(function(w){return w.slug===SLUG;});
     if(!arr.length){
       list.innerHTML='<p style="font-size:13px;color:#999">Belum ada ucapan. Jadilah yang pertama memberi doa.</p>';
       document.getElementById('wishCount').innerText=0;
