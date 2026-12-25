@@ -19,7 +19,6 @@ body.locked{overflow:hidden}
 .bg-wrap{position:relative;overflow:hidden}
 .bg-wrap>*{position:relative;z-index:1}
 @keyframes fadeSlow{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes sealSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes foilShine{0%{background-position:-200% center}100%{background-position:200% center}}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
 @keyframes sealBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
@@ -35,15 +34,14 @@ body.locked{overflow:hidden}
 .corner.bl{bottom:16px;left:16px;transform:scaleY(-1)}
 .corner.br{bottom:16px;right:16px;transform:scale(-1,-1)}
 .cover-content{position:relative;z-index:3;width:100%;max-width:380px;padding:0 10px;margin:0 auto}
-/* ===== SEGEL LILIN ===== */
 .wax-wrap{position:relative;width:104px;height:104px;margin:0 auto 2px;z-index:5;animation:sealBreath 3.6s ease-in-out infinite}
 .wax-half{position:absolute;inset:0;transition:transform .85s cubic-bezier(.5,-0.2,.3,1),opacity .85s ease}
 .wax-half.left{clip-path:polygon(0 0,52% 0,46% 22%,55% 42%,45% 62%,53% 82%,48% 100%,0 100%)}
 .wax-half.right{clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%,53% 82%,45% 62%,55% 42%,46% 22%)}
 .wax-body{position:absolute;inset:0;border-radius:47% 53% 52% 48%/54% 46% 55% 45%;background:radial-gradient(circle at 34% 28%,#F9EDC4 0%,#E8D5A3 26%,#C9A86A 55%,#9A7B3F 82%,#7A5F2A 100%);box-shadow:inset 0 -6px 14px rgba(90,65,20,.55),inset 0 5px 10px rgba(255,250,225,.75),0 14px 34px rgba(0,0,0,.65),0 0 44px rgba(201,168,106,.4)}
-.wax-inner{position:absolute;inset:11px;border-radius:50%;border:1.5px solid rgba(122,95,42,.75);box-shadow:inset 0 2px 7px rgba(90,65,20,.6),0 1px 2px rgba(255,250,225,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 42% 34%,rgba(255,250,225,.5),transparent 60%)}
+.wax-inner{position:absolute;inset:11px;border-radius:50%;border:1.5px solid rgba(122,95,42,.75);box-shadow:inset 0 2px 7px rgba(90,65,20,.6),0 1px 2px rgba(255,250,225,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 42% 34%,rgba(255,250,225,.5),transparent 60%);overflow:hidden}
 .wax-inner:before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px dashed rgba(122,95,42,.65)}
-.wax-mono{font-family:'Great Vibes',cursive;font-size:37px;line-height:.9;color:#5E4718;text-shadow:0 1px 1px rgba(255,250,225,.9),0 -1px 1px rgba(90,65,20,.7)}
+.wax-mono{font-family:'Great Vibes',cursive;font-size:27px;line-height:.9;color:#5E4718;text-shadow:0 1px 1px rgba(255,250,225,.9),0 -1px 1px rgba(90,65,20,.7);white-space:nowrap}
 .wax-est{font-size:7.5px;letter-spacing:2.5px;font-weight:700;color:#6B5320;margin-top:3px}
 #cover.opening .wax-wrap{animation:none}
 #cover.opening .wax-half.left{transform:translate(-64px,26px) rotate(-34deg);opacity:0}
@@ -51,11 +49,8 @@ body.locked{overflow:hidden}
 .stamp{position:relative;width:62px;height:62px;margin:0 auto}
 .stamp .wax-body{box-shadow:inset 0 -4px 10px rgba(90,65,20,.55),inset 0 4px 8px rgba(255,250,225,.75),0 10px 24px rgba(0,0,0,.55)}
 .stamp .wax-inner{inset:7px}
-.stamp .wax-mono{font-size:23px}
+.stamp .wax-mono{font-size:17px}
 .stamp .wax-est{display:none}
-.seal{width:74px;height:74px;margin:0 auto;position:relative}
-.seal-ring{position:absolute;inset:0;border-radius:100px;border:1px dashed rgba(201,168,106,.9);animation:sealSpin 24s linear infinite}
-.seal-core{position:absolute;inset:7px;border-radius:100px;background:radial-gradient(circle at 35% 30%,#F5E6B8,#C9A86A 55%,#8a6d35);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:1px;color:#1a1405;box-shadow:0 8px 24px rgba(201,168,106,.45)}
 .flourish{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 4px;color:#C9A86A}
 .flourish:before,.flourish:after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,#C9A86A)}
 .flourish:after{background:linear-gradient(90deg,#C9A86A,transparent)}
@@ -95,12 +90,8 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 .couple-stack{padding:0 16px;position:relative;z-index:2}
 .couple-box{border-radius:26px;padding:26px 18px 28px;text-align:center;position:relative;overflow:hidden;box-shadow:0 20px 45px rgba(0,0,0,.55);margin-bottom:18px;background:linear-gradient(180deg,#FBF6EA,#F1E6CC);color:#3A2C10;border:1.5px solid #C9A86A}
 .couple-box:before{content:"";position:absolute;inset:8px;border:1px solid rgba(138,109,53,.55);border-radius:20px;pointer-events:none}
-.couple-arch{width:150px;height:196px;margin:0 auto;position:relative;z-index:2;border:1.5px solid #8A6D35;border-radius:100px 100px 16px 16px;padding:6px;background:#FFFDF6}
-.couple-photo{width:100%;height:100%;object-fit:cover;display:block;border-radius:94px 94px 10px 10px}
-.couple-photo.bride{object-position:28% 20%}
-.couple-photo.groom{object-position:74% 20%}
-.couple-box .small{font-size:11px;letter-spacing:3px;font-weight:700;color:#8A6D35;margin-top:16px;position:relative;z-index:2}
-.couple-name{font-family:'Great Vibes',cursive;font-size:54px;line-height:1;margin:8px 0 2px;position:relative;z-index:2;color:#3A2C10}
+.couple-box .small{font-size:11px;letter-spacing:3px;font-weight:700;color:#8A6D35;position:relative;z-index:2}
+.couple-name{font-family:'Great Vibes',cursive;font-size:62px;line-height:1;margin:8px 0 2px;position:relative;z-index:2;color:#3A2C10}
 .couple-full{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#6B5320;position:relative;z-index:2}
 .couple-parents{font-size:13px;line-height:1.7;margin-top:12px;color:#6B5B3E;position:relative;z-index:2}
 .couple-parents b{color:#3A2C10}
@@ -213,7 +204,7 @@ body.opened .music{display:block}
 <b id="toNameCover" style="font-family:'Cormorant Garamond',serif;font-size:25px;color:#fff;display:block;margin-top:1px">Tamu Undangan</b>
 </div>
 <div class="anim" style="animation-delay:1.3s">
-<button onclick="bukaUndangan()" class="cover-btn">✉ Buka Segel Undangan</button>
+<button onclick="bukaUndangan()" class="cover-btn">✉ Buka Undangan</button>
 </div>
 </div>
 </div>
@@ -227,7 +218,7 @@ body.opened .music{display:block}
 <svg class="corner bl"><use href="#cornerOrn"/></svg>
 <svg class="corner br"><use href="#cornerOrn"/></svg>
 <div class="opening-content">
-<div class="stamp seq seq1" style="width:76px;height:76px"><div class="wax-body"></div><div class="wax-inner"><div class="wax-mono" style="font-size:28px">N&amp;F</div></div></div>
+<div class="stamp seq seq1" style="width:76px;height:76px"><div class="wax-body"></div><div class="wax-inner"><div class="wax-mono" style="font-size:21px">N&amp;F</div></div></div>
 <div class="flourish seq seq1"><span>❦</span></div>
 <p class="small seq seq1">— THE WEDDING OF —</p>
 <h2 class="seq seq2"><span class="foil" style="font-family:'Great Vibes',cursive;font-size:62px;font-style:normal;display:inline">Nadia</span><span>&</span><span class="foil" style="font-family:'Great Vibes',cursive;font-size:62px;font-style:normal;display:inline">Farel</span></h2>
@@ -263,8 +254,8 @@ body.opened .music{display:block}
 <div style="text-align:center"><div class="sec-title a-down">Mempelai</div><p class="sec-sub a-fade">— DUA HATI, SATU TUJUAN —</p></div>
 <div class="couple-stack">
 <div class="couple-box a-up">
-<div class="couple-arch"><img class="couple-photo bride" src="ilustrasi.jpg" alt="Mempelai wanita"></div>
-<p class="small">THE BRIDE</p>
+<div class="flourish" style="position:relative;z-index:2;margin-top:0"><span>❦</span></div>
+<p class="small" style="margin-top:6px">THE BRIDE</p>
 <div class="couple-name">Nadia</div>
 <div class="couple-full">Nadia Putri, S.E.</div>
 <div class="flourish"><span>❦</span></div>
@@ -273,8 +264,8 @@ body.opened .music{display:block}
 </div>
 <div class="couple-divider a-zoom"><span class="couple-and">&</span></div>
 <div class="couple-box a-up">
-<div class="couple-arch"><img class="couple-photo groom" src="ilustrasi.jpg" alt="Mempelai pria"></div>
-<p class="small">THE GROOM</p>
+<div class="flourish" style="position:relative;z-index:2;margin-top:0"><span>❦</span></div>
+<p class="small" style="margin-top:6px">THE GROOM</p>
 <div class="couple-name">Farel</div>
 <div class="couple-full">Farel Akbar, S.T.</div>
 <div class="flourish"><span>❦</span></div>
@@ -381,7 +372,7 @@ body.opened .music{display:block}
 
 <div class="bg-wrap pattern">
 <div class="luxury-footer a-fade">
-<div class="stamp" style="width:70px;height:70px"><div class="wax-body"></div><div class="wax-inner"><div class="wax-mono" style="font-size:26px">N&amp;F</div></div></div>
+<div class="stamp" style="width:70px;height:70px"><div class="wax-body"></div><div class="wax-inner"><div class="wax-mono" style="font-size:20px">N&amp;F</div></div></div>
 <div class="flourish"><span>❦</span></div>
 <div class="footer-names">Nadia & Farel</div>
 <div class="footer-date">20 JUNI 2027 • JAKARTA</div>
