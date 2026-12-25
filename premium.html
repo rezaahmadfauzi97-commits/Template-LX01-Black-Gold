@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
 <title>Nadia & Farel - The Wedding</title>
 <meta property="og:title" content="Nadia & Farel - The Wedding">
 <meta property="og:description" content="Minggu, 20 Juni 2027 | Jakarta. Buka undangannya ya!">
@@ -172,6 +173,7 @@ input,select,textarea{width:100%;border:1px solid #C9A86A;border-radius:12px;pad
 .gift-card{background:#000;border:1px solid rgba(201,168,106,.7);border-radius:18px;padding:16px;margin-bottom:12px;text-align:center}
 .gift-card b{font-size:16px;color:#fff}
 .gift-card p{font-size:14px;margin:6px 0;line-height:1.6;color:#bbb}
+.gift-card a{color:#C9A86A;text-decoration:none}
 .copy-btn{background:#C9A86A;color:#3A2C10;border:none;padding:10px 18px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;width:100%;margin-top:8px;font-family:inherit}
 .lightbox{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:18px}
 .lightbox.open{display:flex}
@@ -529,9 +531,14 @@ function labelOf(hadir){
   if(s==='ragu'){return ['InsyaAllah','badge-ragu'];}
   return ['Hadir','badge-hadir'];
 }
+function formatWaktu(w){
+  const d=new Date(w);
+  if(isNaN(d)){return w;}
+  return d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+' • '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(':','.');
+}
 function wishHTML(n,pesan,hadir,waktu){
   const l=labelOf(hadir);
-  const t=waktu ? '<small> • '+esc(waktu)+'</small>' : '';
+  const t=waktu ? '<small> • '+esc(formatWaktu(waktu))+'</small>' : '';
   return '<div class="wish"><b>'+esc(n)+'</b><span class="badge '+l[1]+'">'+l[0]+'</span>'+t+'<p>'+esc(pesan)+'</p></div>';
 }
 function renderCounts(){
