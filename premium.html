@@ -476,6 +476,8 @@ body.opened .music{display:block}
 </div>
 
 <script>
+if('scrollRestoration' in history){history.scrollRestoration='manual';}
+window.scrollTo(0,0);
 const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbzgduNICFs_zMuH61Q0NpWl3uj9kvb29V99O5MBuTsq3B3_OFRAaXp9I0RcBA6DTFkz/exec';
 const SLUG='demo-lx01-premium';
 let playing=false,obs,hadirN=0,tidakN=0;
@@ -494,10 +496,12 @@ function bukaUndangan(){
   setTimeout(function(){
     c.classList.add('hide');
     document.body.classList.add('opened');
-    window.scrollTo(0,0);
-    setTimeout(startObserver,150);
+    window.scrollTo({top:0,left:0,behavior:'instant'});
     setTimeout(parallax,200);
-    setTimeout(function(){document.body.classList.remove('locked');},2200);
+    setTimeout(function(){
+      document.body.classList.remove('locked');
+      startObserver();
+    },2200);
   },1450);
 }
 function openGift(){document.getElementById('giftModal').classList.add('open');}
