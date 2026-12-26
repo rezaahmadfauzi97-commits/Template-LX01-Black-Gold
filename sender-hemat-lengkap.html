@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<title>Sender Kit - Nadia & Farel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Montserrat',sans-serif;background:#0A0A0A;color:#FFFFFF;padding:20px 16px 40px;max-width:560px;margin:0 auto}
+a{color:#F5E6B8 !important;text-decoration:none !important}
+h1{font-family:'Great Vibes',cursive;font-size:52px;line-height:1.1;text-align:center;margin:10px 0 4px;font-weight:400;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.sub{text-align:center;font-size:12px;line-height:1.7;letter-spacing:2px;color:#F5E6B8;font-weight:700;margin-bottom:18px;padding:0 10px}
+.card{background:#1A1A1A;border:1.5px solid #C9A86A;border-radius:20px;padding:18px;margin-bottom:14px}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:8px;font-weight:600;color:#FFFFFF}
+label{font-size:11px;font-weight:700;letter-spacing:1px;color:#F5E6B8}
+input,textarea{width:100%;border:1.5px solid #C9A86A;border-radius:12px;padding:12px;margin:6px 0 12px;font-family:inherit;background:#000;color:#fff;font-size:14px}
+input::placeholder{color:#CCCCCC}
+.linkbox{background:#000;border:1.5px dashed #C9A86A;border-radius:12px;padding:12px;font-size:13px;word-break:break-all;margin-bottom:10px;color:#FFFFFF}
+.btn{width:100%;background:#25D366;color:#fff;border:none;padding:15px;border-radius:100px;font-weight:700;font-size:15px;cursor:pointer;margin-bottom:8px;box-shadow:0 5px 0 #1a9c4a;font-family:inherit}
+.btn:active{transform:scale(.97);box-shadow:0 2px 0 #1a9c4a}
+.btn2{width:100%;background:#fff;color:#000;border:2px solid #C9A86A;padding:12px;border-radius:100px;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:8px;font-family:inherit}
+.btn-dark{width:100%;background:#C9A86A;color:#000;border:none;padding:14px;border-radius:100px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:8px;font-family:inherit}
+.preview{background:#000;border-radius:14px;padding:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;margin-bottom:12px;border:1.5px solid #C9A86A;color:#FFFFFF}
+.tip{font-size:13px;line-height:1.7;color:#FFFFFF}
+.tip b{color:#F5E6B8}
+.hint{font-size:11px;color:#FFFFFF;margin:-8px 0 10px;opacity:.9}
+.upgrade{background:linear-gradient(180deg,#211B11,#000);border:1.5px solid #C9A86A;border-radius:20px;padding:18px;text-align:center}
+.upgrade h3{font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:8px;color:#F5E6B8}
+.upgrade p{font-size:13px;line-height:1.7;color:#ddd}
+.footer{text-align:center;font-size:11px;color:#bbb;margin-top:18px;line-height:1.8}
+.footer b{color:#fff}
+.footer a{color:#C9A86A !important;font-weight:700}
+</style>
+</head>
+<body>
+
+<h1>Nadia<br>& Farel</h1>
+<p class="sub">✦ SENDER KIT ✦<br>MINGGU, 20 JUNI 2027<br>HOTEL MULIA, JAKARTA</p>
+
+<div class="card">
+<h3>🔗 1. Buat Link Tamu</h3>
+<label>LINK UTAMA UNDANGAN</label>
+<input id="baseLink" value="https://undangan-nadia-farel-final.vercel.app/" oninput="genLink()">
+<label>NAMA TAMU</label>
+<input id="guestName" placeholder="Contoh: Kak Rani" oninput="genLink()">
+<label>NOMOR WA TAMU</label>
+<input id="guestPhone" placeholder="Contoh: 081234567890" inputmode="numeric">
+<p class="hint">Boleh 08... atau 62... otomatis dibenerin.</p>
+<label>LINK JADI:</label>
+<div class="linkbox" id="finalLink">Isi nama tamu dulu ya...</div>
+<button class="btn-dark" onclick="copyLink()">📋 Salin Link</button>
+</div>
+
+<div class="card">
+<h3>💬 2. Kata-kata Undangan</h3>
+<div class="preview" id="previewMsg"></div>
+<button class="btn" onclick="openWA()">💚 Kirim ke WA Tamu di Atas</button>
+<button class="btn2" onclick="copyMsg()">📋 Salin Pesan Aja</button>
+<p class="tip">Selesai kirim satu tamu, ganti nama dan nomor di atas, lalu kirim lagi ke tamu berikutnya.</p>
+</div>
+
+<div class="upgrade">
+<h3>✦ Sender Kit Premium ✦</h3>
+<p>Di paket Premium, Anda bisa tempel daftar tamu sekaligus dari Excel, pilih 4 gaya kata-kata, kirim massal satu per satu dengan checklist terkirim, dan dapat caption Story / IG.</p>
+</div>
+
+<p class="footer">Dibuat dengan <span style="color:#C9A86A">♥</span> oleh <b>undangandigital.id</b><br>Mau upgrade ke Premium? <a href="https://shopee.co.id/undangandigital.id" target="_blank" rel="noopener">Chat kami di Shopee →</a></p>
+
+<script>
+function cleanPhone(p){
+  p=(p||'').replace(/[^0-9]/g,'');
+  if(p.startsWith('0')) p='62'+p.slice(1);
+  if(p.startsWith('62')) return p;
+  if(p) return '62'+p;
+  return '';
+}
+function getLinkFor(name){
+  let base=document.getElementById('baseLink').value.trim().replace(/\/$/,'')+'/';
+  if(!name) return base;
+  return base+'?to='+encodeURIComponent(name);
+}
+function getLink(){ return getLinkFor(document.getElementById('guestName').value.trim()); }
+function genLink(){
+  document.getElementById('finalLink').innerText=getLink();
+  updatePreview();
+}
+function copyText(txt,label){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){alert(label+' ke-copy! 💚');}).catch(function(){fallbackCopy(txt,label);});
+  }else{fallbackCopy(txt,label);}
+}
+function fallbackCopy(txt,label){
+  let ta=document.createElement('textarea');
+  ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');alert(label+' ke-copy! 💚');}catch(e){}
+  document.body.removeChild(ta);
+}
+function copyLink(){ copyText(getLink(),'Link'); }
+function messageFor(name){
+  let n=name||document.getElementById('guestName').value.trim()||'Kamu';
+  let link=getLinkFor(n);
+  return `Assalamualaikum Warahmatullahi Wabarakatuh
+
+Yth. Bapak / Ibu / Saudara/i
+${n}
+
+Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak / Ibu / Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:
+
+Nadia Putri, S.E.
+& Farel Akbar, S.T.
+
+Yang insyaAllah akan dilaksanakan pada:
+📅 Minggu, 20 Juni 2027
+🕘 Akad Nikah: 09.00 - 11.00 WIB
+🎉 Resepsi: 11.00 - 13.00 WIB
+📍 Hotel Mulia, Jakarta
+
+Undangan lengkap dapat dilihat melalui:
+${link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.
+
+Atas kehadiran serta doa nya, kami ucapkan terima kasih.
+
+Wassalamualaikum Warahmatullahi Wabarakatuh
+
+Hormat kami,
+Nadia & Farel`;
+}
+function updatePreview(){
+  document.getElementById('previewMsg').innerText=messageFor();
+}
+function copyMsg(){ copyText(messageFor(),'Pesan'); }
+function openWA(){
+  let name=document.getElementById('guestName').value.trim();
+  if(!name){alert('Isi nama tamu dulu ya!');return;}
+  let msg=encodeURIComponent(messageFor(name));
+  let phone=cleanPhone(document.getElementById('guestPhone').value);
+  if(phone) window.open('https://wa.me/'+phone+'?text='+msg,'_blank');
+  else window.open('https://wa.me/?text='+msg,'_blank');
+}
+genLink();
+</script>
+</body>
+</html>
