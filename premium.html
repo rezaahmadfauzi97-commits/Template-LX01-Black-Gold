@@ -381,7 +381,7 @@ body.opened .music{display:block}
 <option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option>
 </select>
 <button id="kirimBtn" onclick="kirimRSVP()" style="width:100%;background:#000;color:#C9A86A;border:none;padding:14px;border-radius:100px;font-weight:700;font-family:inherit;cursor:pointer">Kirim</button>
-<button onclick="rekapWA()" style="width:100%;background:transparent;color:#3A2C10;border:1.5px solid #3A2C10;padding:11px;border-radius:100px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:10px;font-size:13px">📋 Kirim Rekap Tamu ke WA</button>
+<button id="rekapBtn" onclick="rekapWA()" style="display:none;width:100%;background:transparent;color:#3A2C10;border:1.5px solid #3A2C10;padding:11px;border-radius:100px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:10px;font-size:13px">📋 Kirim Rekap Tamu ke WA</button>
 <p id="rsvpStatus" style="font-size:12px;text-align:center;margin-top:10px"></p>
 </div>
 </div>
@@ -425,7 +425,7 @@ if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.scrollTo(0,0);
 const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbzgduNICFs_zMuH61Q0NpWl3uj9kvb29V99O5MBuTsq3B3_OFRAaXp9I0RcBA6DTFkz/exec';
 const SLUG='demo-lx01-premium';
-let playing=false,obs,hadirN=0,tidakN=0;
+let playing=false,obs,hadirN=0,tidakN=0,allWishes=[];
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function startObserver(){
   if(obs){obs.disconnect();}
@@ -501,9 +501,15 @@ function openGift(){document.getElementById('giftModal').classList.add('open');}
 function closeGift(){document.getElementById('giftModal').classList.remove('open');}
 function openLight(src){document.getElementById('lightImg').src=src;document.getElementById('lightbox').classList.add('open');}
 function rekapWA(){
-  const total=document.getElementById('wishCount').innerText;
-  const teks='Rekap Tamu Nadia & Farel%0A%0AHadir: '+hadirN+' orang%0ATidak hadir: '+tidakN+' orang%0ATotal ucapan masuk: '+total;
-  window.open('https://wa.me/?text='+teks,'_blank');
+  const hadirList=allWishes.filter(function(w){return statusOf(w.hadir)==='hadir';});
+  const tidakList=allWishes.filter(function(w){return statusOf(w.hadir)==='tidak';});
+  const raguList=allWishes.filter(function(w){return statusOf(w.hadir)==='ragu';});
+  function daftar(arr){
+    if(!arr.length){return '- belum ada -';}
+    return arr.map(function(w,i){return (i+1)+'. '+(w.nama||'Tamu')+' ('+(parseInt(w.jumlah)||1)+' orang)';}).join('\n');
+  }
+  const teks='Rekap Tamu Nadia & Farel\n\nHADIR: '+hadirN+' orang\n'+daftar(hadirList)+'\n\nINSYAALLAH: '+raguList.length+' tamu\n'+daftar(raguList)+'\n\nTIDAK HADIR: '+tidakN+' orang\n'+daftar(tidakList)+'\n\nTotal ucapan masuk: '+allWishes.length;
+  window.open('https://wa.me/?text='+encodeURIComponent(teks),'_blank');
 }
 function copyGift(t,btn){
   const done=function(){const o=btn.innerText;btn.innerText='✓ Tersalin';setTimeout(function(){btn.innerText=o;},1800);};
@@ -552,6 +558,7 @@ async function loadWishes(){
     else if(data && Array.isArray(data.data)){arr=data.data;}
     else if(data && Array.isArray(data.result)){arr=data.result;}
     arr=arr.filter(function(w){return w.slug===SLUG;});
+    allWishes=arr;
     if(!arr.length){
       list.innerHTML='<p style="font-size:13px;color:#999">Belum ada ucapan. Jadilah yang pertama memberi doa.</p>';
       document.getElementById('wishCount').innerText=0;
@@ -583,6 +590,7 @@ async function kirimRSVP(){
     const list=document.getElementById('wishList');
     if(list.querySelector('p')){list.innerHTML='';}
     list.insertAdjacentHTML('afterbegin',wishHTML(n,pesan,hadir,''));
+    allWishes.push({nama:n,hadir:hadir,jumlah:jumlah,pesan:pesan});
     const c=document.getElementById('wishCount');
     c.innerText=parseInt(c.innerText||'0')+1;
     const s=statusOf(hadir);
@@ -598,6 +606,9 @@ const p=new URLSearchParams(location.search);
 if(p.get('to')){
   document.getElementById('toNameCover').innerText=p.get('to');
   document.getElementById('nama').value=p.get('to');
+}
+if(p.get('rekap')){
+  document.getElementById('rekapBtn').style.display='block';
 }
 let plxTick=false;
 function parallax(){
